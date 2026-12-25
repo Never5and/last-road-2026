@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head>
-<meta name="road26-build" content="e7acc47a21348161">
+<meta name="road26-build" content="834ccaef14cd519d">
 <meta name="application-name" content="Road26 / Night Shift">
 <link rel="icon" href="data:,">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
@@ -835,90 +835,90 @@ body:has(#overlay:not([hidden]) #powerView) #world{opacity:0}
 
 #lvArt,#lvTag,#lvPark,#lvDriver{display:none}
 /* 29-inch panoramic and split-window layouts. All ordinary layouts stay isolated. */
-.lvDisplay #lvPark{display:block;position:absolute;bottom:max(1.5vh,var(--bot));right:max(2.7vw,var(--right));font:500 max(12px,1.85vh) var(--display);letter-spacing:.075em;color:#d3d5dc;pointer-events:none}
-#lvNote{position:fixed;z-index:220;top:11%;left:50%;transform:translateX(-50%);background:#070e17f5;box-shadow:0 2px 15px #0006;border-left:4px solid #ff884f;font:600 clamp(14px,2.7vh,52px) var(--display);color:white;padding:1.7vh 2.6vh;border-radius:4px}
+.lvDisplay #lvPark{display:block;position:absolute;bottom:max(calc(1.5 * var(--lv-vh)),var(--bot));right:max(calc(2.7 * var(--lv-vw)),var(--right));font:500 max(12px,calc(1.85 * var(--lv-vh))) var(--display);letter-spacing:.075em;color:#d3d5dc;pointer-events:none}
+#lvNote{position:fixed;z-index:220;top:11%;left:50%;transform:translateX(-50%);background:#070e17f5;box-shadow:0 2px 15px #0006;border-left:4px solid #ff884f;font:600 clamp(14px,calc(2.7 * var(--lv-vh,1vh)),52px) var(--display);color:white;padding:calc(1.7 * var(--lv-vh,1vh)) calc(2.6 * var(--lv-vh,1vh));border-radius:4px}
 .lvDisplay #start{isolation:isolate}
 .lvDisplay #world,.lvDisplay #vignette,.lvDisplay #hud,.lvDisplay #overlay,.lvDisplay #loading,.lvDisplay #start,.lvDisplay #salon,.lvDisplay #drive,.lvDisplay #embers{height:var(--lv-h,100dvh)}
-.lvWide{--lv-rail:min(66vh,30.8vw);--lv-edge:max(5.7vh, 2.8vw);--lv-beg:max(var(--left),var(--lv-edge));--lv-end:max(var(--right),var(--lv-edge));--deck-r:var(--lv-end);--deck-l:auto;--title-l:var(--lv-beg);--title-r:auto}
+.lvWide{--lv-rail:min(calc(66 * var(--lv-vh)),calc(30.8 * var(--lv-vw)));--lv-edge:max(calc(5.7 * var(--lv-vh)), calc(2.8 * var(--lv-vw)));--lv-beg:max(var(--left),var(--lv-edge));--lv-end:max(var(--right),var(--lv-edge));--deck-r:var(--lv-end);--deck-l:auto;--title-l:var(--lv-beg);--title-r:auto}
 .lvWide[data-lv-side=left]{--deck-l:var(--lv-beg);--deck-r:auto;--title-l:auto;--title-r:var(--lv-end)}
 .lvWide #start{background:#070c13!important;background-image:none!important}
 .lvWide #start::before{display:none}
 .lvWide #lvArt{display:block;position:absolute;inset:0;background-position:50% 50%;background-repeat:no-repeat;background-size:auto 100%;pointer-events:none;z-index:-3}
 .lvWide #lvArt:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#040b15b8 0%,transparent 30%,transparent 74%,#040b1566),linear-gradient(90deg,#050b13 0%,#080d16ed 12%,#09131c89 25%,transparent 37%,transparent 61%,#0c111b96 72%,#080d16f5 88%,#080d16)}
 .lvWide #start #embers{opacity:.43;pointer-events:none;z-index:-1}
-.lvWide #start .hero{width:var(--lv-rail);height:auto;left:var(--deck-l);right:var(--deck-r);top:51.5%;bottom:auto;transform:none;display:grid;grid-template-columns:1fr 1fr;gap:1.45vh;align-items:stretch;z-index:3;padding:0;margin:0}
-.lvWide #start #headline{position:fixed;top:21.6vh;left:var(--title-l);right:var(--title-r);margin:0;width:clamp(35vh,15vw,47vh);height:auto;max-width:none;opacity:1;filter:drop-shadow(0 .4vh 1.7vh #0004)}
-.lvWide #start .goal{position:fixed;left:var(--title-l);right:var(--title-r);top:70.6vh;bottom:auto;display:flex;justify-content:flex-start;white-space:nowrap;width:38vh;height:5vh;margin:0;gap:1.6vh;font-size:2.68vh;letter-spacing:.06em}
-.lvWide #start .goal strong{font-size:3.7vh}
-.lvWide #start .goal i{width:4.5vh}
-.lvWide #start #go,.lvWide #start #exhibit,.lvWide #start .menuRow{grid-column:1/-1;margin:0;min-height:0;width:100%;height:9.7vh;font-size:3.78vh;line-height:1.2;letter-spacing:.09em}
-.lvWide #start #go{justify-content:space-between;padding:0 3vh}
-.lvWide #start #exhibit,.lvWide #start .menuRow button{height:7.6vh;font-size:2.64vh;min-height:0;padding:0 1.4vh;white-space:nowrap;display:flex;justify-content:center;align-items:center;gap:1.3vh}
-.lvWide #start #exhibit{letter-spacing:.08em;justify-content:space-between;padding:0 3vh}
-.lvWide #start .menuRow{height:7.6vh;gap:1.45vh;display:grid;grid-template-columns:1fr 1fr}
+.lvWide #start .hero{width:var(--lv-rail);height:auto;left:var(--deck-l);right:var(--deck-r);top:51.5%;bottom:auto;transform:none;display:grid;grid-template-columns:1fr 1fr;gap:calc(1.45 * var(--lv-vh));align-items:stretch;z-index:3;padding:0;margin:0}
+.lvWide #start #headline{position:fixed;top:calc(21.6 * var(--lv-vh));left:var(--title-l);right:var(--title-r);margin:0;width:clamp(calc(35 * var(--lv-vh)),calc(15 * var(--lv-vw)),calc(47 * var(--lv-vh)));height:auto;max-width:none;opacity:1;filter:drop-shadow(0 calc(.4 * var(--lv-vh)) calc(1.7 * var(--lv-vh)) #0004)}
+.lvWide #start .goal{position:fixed;left:var(--title-l);right:var(--title-r);top:calc(70.6 * var(--lv-vh));bottom:auto;display:flex;justify-content:flex-start;white-space:nowrap;width:calc(38 * var(--lv-vh));height:calc(5 * var(--lv-vh));margin:0;gap:calc(1.6 * var(--lv-vh));font-size:calc(2.68 * var(--lv-vh));letter-spacing:.06em}
+.lvWide #start .goal strong{font-size:calc(3.7 * var(--lv-vh))}
+.lvWide #start .goal i{width:calc(4.5 * var(--lv-vh))}
+.lvWide #start #go,.lvWide #start #exhibit,.lvWide #start .menuRow{grid-column:1/-1;margin:0;min-height:0;width:100%;height:calc(9.7 * var(--lv-vh));font-size:calc(3.78 * var(--lv-vh));line-height:1.2;letter-spacing:.09em}
+.lvWide #start #go{justify-content:space-between;padding:0 calc(3 * var(--lv-vh))}
+.lvWide #start #exhibit,.lvWide #start .menuRow button{height:calc(7.6 * var(--lv-vh));font-size:calc(2.64 * var(--lv-vh));min-height:0;padding:0 calc(1.4 * var(--lv-vh));white-space:nowrap;display:flex;justify-content:center;align-items:center;gap:calc(1.3 * var(--lv-vh))}
+.lvWide #start #exhibit{letter-spacing:.08em;justify-content:space-between;padding:0 calc(3 * var(--lv-vh))}
+.lvWide #start .menuRow{height:calc(7.6 * var(--lv-vh));gap:calc(1.45 * var(--lv-vh));display:grid;grid-template-columns:1fr 1fr}
 .lvWide #start .top{display:contents}
-.lvWide #start .top .logo{position:absolute;left:var(--title-l);right:var(--title-r);top:5.1vh;display:flex;font-size:3.6vh;gap:1.64vh}
-.lvWide #start .top .actions{position:absolute;left:var(--deck-l);right:var(--deck-r);top:3.6vh;width:var(--lv-rail);justify-content:flex-end;display:flex;gap:1.35vh;z-index:4}
-.lvWide #start .actions .sq,.lvWide #pause{display:inline-flex;font-size:3.2vh;align-items:center;justify-content:center;min-height:0;width:7.9vh;height:7.6vh;flex-shrink:0;border-radius:.6vh}
-.lvWide #start .actions .sq .ic,.lvWide #pause .ic{width:3.3vh;height:3.3vh}
-.lvWide #start .actions #saveHub{width:auto;min-width:16.7vh;margin-right:auto;gap:1.08vh;font-size:2.3vh;max-width:27vh;padding:0 1.5vh}
-.lvWide #start .actions #saveHub span,.lvWide #start .actions #saveHub b,.lvWide #start .actions #saveHub em{font-size:2.36vh}
-.lvWide #start .actions #padGuide,.lvWide #start .actions #padHelp{width:7.9vh}
+.lvWide #start .top .logo{position:absolute;left:var(--title-l);right:var(--title-r);top:calc(5.1 * var(--lv-vh));display:flex;font-size:calc(3.6 * var(--lv-vh));gap:calc(1.64 * var(--lv-vh))}
+.lvWide #start .top .actions{position:absolute;left:var(--deck-l);right:var(--deck-r);top:calc(3.6 * var(--lv-vh));width:var(--lv-rail);justify-content:flex-end;display:flex;gap:calc(1.35 * var(--lv-vh));z-index:4}
+.lvWide #start .actions .sq,.lvWide #pause{display:inline-flex;font-size:calc(3.2 * var(--lv-vh));align-items:center;justify-content:center;min-height:0;width:calc(7.9 * var(--lv-vh));height:calc(7.6 * var(--lv-vh));flex-shrink:0;border-radius:calc(.6 * var(--lv-vh))}
+.lvWide #start .actions .sq .ic,.lvWide #pause .ic{width:calc(3.3 * var(--lv-vh));height:calc(3.3 * var(--lv-vh))}
+.lvWide #start .actions #saveHub{width:auto;min-width:calc(16.7 * var(--lv-vh));margin-right:auto;gap:calc(1.08 * var(--lv-vh));font-size:calc(2.3 * var(--lv-vh));max-width:calc(27 * var(--lv-vh));padding:0 calc(1.5 * var(--lv-vh))}
+.lvWide #start .actions #saveHub span,.lvWide #start .actions #saveHub b,.lvWide #start .actions #saveHub em{font-size:calc(2.36 * var(--lv-vh))}
+.lvWide #start .actions #padGuide,.lvWide #start .actions #padHelp{width:calc(7.9 * var(--lv-vh))}
 .lvWide #start .foot{display:contents}
 .lvWide #start .foot>div{display:none}
-.lvWide #start .foot #record{display:flex;position:absolute;left:var(--title-l);right:var(--title-r);bottom:12%;font-size:2.35vh;gap:1.35vh;color:#f1f5fa}
-.lvWide #start #record strong{font-size:2.82vh}
-.lvWide #start #fleet{left:var(--deck-l);right:var(--deck-r);width:var(--lv-rail);top:14.2%;bottom:auto;height:34.7%;transform:none;padding:1.96vh 2.2vh 1.6vh;display:flex;flex-direction:column;justify-content:space-between;gap:1.34vh;border-radius:1.05vh;background:linear-gradient(114deg,#171e29eb,#0a101af5);clip-path:none}
-.lvWide #start .fleetHead{font-size:2.2vh;min-height:5.3vh;margin:0}
-.lvWide #start .fleetHead>b,.lvWide #start .fleetHead button{font-size:2.31vh;line-height:1.1}
-.lvWide #start .fleetHead small{font-size:1.96vh}
-.lvWide #start .fleetHead button{height:5.96vh;min-height:0;padding:0 1.8vh;gap:1.35vh}
-.lvWide #start .fleetList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.08vh;margin:0;flex:1}
-.lvWide #start #fleet .unit{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.47vh;min-width:0;min-height:0;padding:0;height:100%;font-size:2.12vh}
-.lvWide #start .unit .carThumb{display:block;width:95%;height:8.1vh;object-fit:contain}
-.lvWide #start .unit strong{font-size:2.46vh;margin:0;line-height:1.13}
-.lvWide #start .unit span{font-size:1.86vh;gap:.5vh;line-height:1.55;white-space:nowrap}
-.lvWide #start #fleet .attr{display:flex;justify-content:space-between;height:3.8vh;font-size:2vh;gap:1vh;padding-top:.4vh}
-.lvWide #start .attr b,.lvWide #start #fleet .attr .gift{font-size:2.06vh}
-.lvWide #lvTag{position:absolute;display:flex;align-items:center;left:var(--title-l);right:var(--title-r);top:14.8%;gap:1.36vh;font:700 2.15vh var(--mono);letter-spacing:.22em;color:#ffc49c}
+.lvWide #start .foot #record{display:flex;position:absolute;left:var(--title-l);right:var(--title-r);bottom:12%;font-size:calc(2.35 * var(--lv-vh));gap:calc(1.35 * var(--lv-vh));color:#f1f5fa}
+.lvWide #start #record strong{font-size:calc(2.82 * var(--lv-vh))}
+.lvWide #start #fleet{left:var(--deck-l);right:var(--deck-r);width:var(--lv-rail);top:14.2%;bottom:auto;height:34.7%;transform:none;padding:calc(1.96 * var(--lv-vh)) calc(2.2 * var(--lv-vh)) calc(1.6 * var(--lv-vh));display:flex;flex-direction:column;justify-content:space-between;gap:calc(1.34 * var(--lv-vh));border-radius:calc(1.05 * var(--lv-vh));background:linear-gradient(114deg,#171e29eb,#0a101af5);clip-path:none}
+.lvWide #start .fleetHead{font-size:calc(2.2 * var(--lv-vh));min-height:calc(5.3 * var(--lv-vh));margin:0}
+.lvWide #start .fleetHead>b,.lvWide #start .fleetHead button{font-size:calc(2.31 * var(--lv-vh));line-height:1.1}
+.lvWide #start .fleetHead small{font-size:calc(1.96 * var(--lv-vh))}
+.lvWide #start .fleetHead button{height:calc(5.96 * var(--lv-vh));min-height:0;padding:0 calc(1.8 * var(--lv-vh));gap:calc(1.35 * var(--lv-vh))}
+.lvWide #start .fleetList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(1.08 * var(--lv-vh));margin:0;flex:1}
+.lvWide #start #fleet .unit{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:calc(.47 * var(--lv-vh));min-width:0;min-height:0;padding:0;height:100%;font-size:calc(2.12 * var(--lv-vh))}
+.lvWide #start .unit .carThumb{display:block;width:95%;height:calc(8.1 * var(--lv-vh));object-fit:contain}
+.lvWide #start .unit strong{font-size:calc(2.46 * var(--lv-vh));margin:0;line-height:1.13}
+.lvWide #start .unit span{font-size:calc(1.86 * var(--lv-vh));gap:calc(.5 * var(--lv-vh));line-height:1.55;white-space:nowrap}
+.lvWide #start #fleet .attr{display:flex;justify-content:space-between;height:calc(3.8 * var(--lv-vh));font-size:calc(2 * var(--lv-vh));gap:calc(1 * var(--lv-vh));padding-top:calc(.4 * var(--lv-vh))}
+.lvWide #start .attr b,.lvWide #start #fleet .attr .gift{font-size:calc(2.06 * var(--lv-vh))}
+.lvWide #lvTag{position:absolute;display:flex;align-items:center;left:var(--title-l);right:var(--title-r);top:14.8%;gap:calc(1.36 * var(--lv-vh));font:700 calc(2.15 * var(--lv-vh)) var(--mono);letter-spacing:.22em;color:#ffc49c}
 .lvWide #lvTag span{color:#f2e6df;letter-spacing:.14em}
-.lvWide #lvTag i{display:inline-block;background:#ff633a;width:3.7vh;height:.44vh}
-.lvWide #lvPark{left:var(--title-l);right:var(--title-r);bottom:4.4%;font-size:2.15vh;color:#bac2d2}
+.lvWide #lvTag i{display:inline-block;background:#ff633a;width:calc(3.7 * var(--lv-vh));height:calc(.44 * var(--lv-vh))}
+.lvWide #lvPark{left:var(--title-l);right:var(--title-r);bottom:4.4%;font-size:calc(2.15 * var(--lv-vh));color:#bac2d2}
 .lvWide #overlay .panel{max-height:calc((var(--lv-h) - var(--top) - var(--bot)) / var(--lv-scale) - 32px);zoom:var(--lv-scale);overscroll-behavior:contain;touch-action:pan-y}
 .lvWide #overlay:not(:has(.showroom)){padding-left:0;padding-right:0;margin:0;background:linear-gradient(90deg,#030712b5,#030712e8)}
 
-.lvWide #overlay .panel.small{width:min(685px,85vw)}
+.lvWide #overlay .panel.small{width:min(685px,calc(85 * var(--lv-vw)))}
 .lvWide #overlay .panel:not(.showroom) button{touch-action:manipulation}
 .lvWide #overlay .panel .head .sq{min-width:49px;min-height:49px}
-.lvWide #pad,.lvWide #salon #bayStick{width:23.4vh;height:23.4vh;left:calc(var(--lv-pad) - 11.7vh);bottom:max(6.8vh,var(--bot))}
-.lvWide #salon #bayStick{bottom:max(18vh,calc(var(--bot) + 14vh));touch-action:none}
-.lvWide #touch{width:18.4vh;height:18.4vh;bottom:max(9.3vh,var(--bot));right:auto;left:calc(var(--lv-dash) - 9.2vh);font-size:2.83vh;gap:.7vh;min-height:0}
-.lvWide #touch i{width:5vh;height:3.3vh}
-.lvWide #touch span{font-size:2.8vh}
-.lvWide #pause{top:3vh;left:auto;right:max(4.45vh,var(--right));background:#09111ce0}
-.lvWide[data-lv-side=left] #pause{left:max(4.45vh,var(--left));right:auto}
+.lvWide #pad,.lvWide #salon #bayStick{width:calc(23.4 * var(--lv-vh));height:calc(23.4 * var(--lv-vh));left:calc(var(--lv-pad) - calc(11.7 * var(--lv-vh)));bottom:max(calc(6.8 * var(--lv-vh)),var(--bot))}
+.lvWide #salon #bayStick{bottom:max(calc(18 * var(--lv-vh)),calc(var(--bot) + calc(14 * var(--lv-vh))));touch-action:none}
+.lvWide #touch{width:calc(18.4 * var(--lv-vh));height:calc(18.4 * var(--lv-vh));bottom:max(calc(9.3 * var(--lv-vh)),var(--bot));right:auto;left:calc(var(--lv-dash) - calc(9.2 * var(--lv-vh)));font-size:calc(2.83 * var(--lv-vh));gap:calc(.7 * var(--lv-vh));min-height:0}
+.lvWide #touch i{width:calc(5 * var(--lv-vh));height:calc(3.3 * var(--lv-vh))}
+.lvWide #touch span{font-size:calc(2.8 * var(--lv-vh))}
+.lvWide #pause{top:calc(3 * var(--lv-vh));left:auto;right:max(calc(4.45 * var(--lv-vh)),var(--right));background:#09111ce0}
+.lvWide[data-lv-side=left] #pause{left:max(calc(4.45 * var(--lv-vh)),var(--left));right:auto}
 .lvWide #salon #bayTop,.lvWide #salon #bayBottom{zoom:var(--lv-scale);left:31px;right:31px}
 .lvWide #salon #bayTop{top:23px}
 .lvWide #salon #bayBottom{bottom:50px}
 .lvWide #salon #bayPick button,.lvWide #salon #bayTools button,.lvWide #salon .bayBack,.lvWide #salon #bayBottom button{min-height:53px;min-width:55px;font-size:17px}
 .lvWide #salon #bayPick button{padding-left:20px;padding-right:20px}
-.lvWide #salon #bayTip{font-size:2.04vh;bottom:1.8vh}
+.lvWide #salon #bayTip{font-size:calc(2.04 * var(--lv-vh));bottom:calc(1.8 * var(--lv-vh))}
 .lvWide #salon #bayPaint{zoom:var(--lv-scale);top:86px}
 .lvWide #salon #bayBtns{justify-content:end}
 .lvWide #salon #remote{zoom:var(--lv-scale);top:94px;max-height:min(560px,calc((var(--lv-h) - var(--top) - var(--bot)) / var(--lv-scale) - 139px));right:35px}
-.lvWide #salon #markers button{min-width:5.1vh;min-height:5.1vh}
+.lvWide #salon #markers button{min-width:calc(5.1 * var(--lv-vh));min-height:calc(5.1 * var(--lv-vh))}
 .lvWide #salon #bayTools,.lvWide #salon #bayBtns{gap:10px}
 .lvWide #loading .pack{zoom:var(--lv-scale)}
 .lvWide #pause[hidden],.lvWide #touch[hidden],.lvWide #start[hidden],.lvWide #start button[hidden],.lvWide #salon[hidden]{display:none!important}
-.lvSplit #lvPark{font-size:1.82vh;bottom:max(.5vh,var(--bot))}
+.lvSplit #lvPark{font-size:calc(1.82 * var(--lv-vh));bottom:max(calc(.5 * var(--lv-vh)),var(--bot))}
 @media(max-aspect-ratio:298/100){
  .lvWide #lvArt{background-size:auto 100%}
- .lvWide{--lv-rail:60vh;--lv-edge:4.6vh}
- .lvWide #start #headline{width:35vh;top:25vh}
- .lvWide #start .goal{top:64vh}
+ .lvWide{--lv-rail:calc(60 * var(--lv-vh));--lv-edge:calc(4.6 * var(--lv-vh))}
+ .lvWide #start #headline{width:calc(35 * var(--lv-vh));top:calc(25 * var(--lv-vh))}
+ .lvWide #start .goal{top:calc(64 * var(--lv-vh))}
 }
 @media(max-height:495px){
- .lvWide #start .unit span{font-size:2.15vh}
+ .lvWide #start .unit span{font-size:calc(2.15 * var(--lv-vh))}
  .lvWide #start .fleetHead button{min-height:30px}
 }
 
@@ -937,7 +937,7 @@ body:has(#overlay:not([hidden]) #powerView) #world{opacity:0}
 .lvWide #salon.panelOn #bayStick{visibility:hidden}
 .lvWide #salon #doorHint{grid-column:2;grid-row:1}
 .lvWide #touch{padding:0;overflow:hidden;letter-spacing:.02em;line-height:1.15}
-.lvWide #pause{top:max(3vh,var(--top))}
+.lvWide #pause{top:max(calc(3 * var(--lv-vh)),var(--top))}
 .lvWide #lvArt{background-color:#070c13}
 .lvWide #salon #bayTop,.lvWide #salon #bayBottom{left:max(31px,var(--left));right:max(31px,var(--right))}
 .lvWide #salon #bayTop{top:max(23px,var(--top))}
@@ -953,13 +953,13 @@ body:has(#overlay:not([hidden]) #powerView) #world{opacity:0}
 .lvWide #overlay .panel:not(.showroom):has(#powerView) .head{padding-bottom:10px;margin-bottom:12px}
 
 /* Driver-side cockpit. Right-hand content on a full panoramic panel is display only. */
-.lvDisplay{--lv-inset:max(var(--left),3.95vh);--dock-width:min(555px,var(--lv-dock));--desk:max(24px,calc(var(--lv-inset)/var(--lv-scale)))}
-.lvWide #lvDriver{position:absolute;display:flex;align-items:center;gap:2.05vh;top:84.95%;left:var(--deck-l);width:var(--lv-rail);height:11%;padding:1.35vh .24vh .2vh;border-top:1px solid #a2b5cf44;z-index:3}
-.lvWide #lvDriver div{display:grid;gap:.4vh}
-.lvWide #lvDriver strong{font:700 2.33vh var(--display);color:#dcf3ff}
-.lvWide #lvDriver small{color:#b9c6d2;font:500 1.95vh var(--display)}
+.lvDisplay{--lv-inset:max(var(--left),calc(3.95 * var(--lv-vh)));--dock-width:min(555px,var(--lv-dock));--desk:max(24px,calc(var(--lv-inset)/var(--lv-scale)))}
+.lvWide #lvDriver{position:absolute;display:flex;align-items:center;gap:calc(2.05 * var(--lv-vh));top:84.95%;left:var(--deck-l);width:var(--lv-rail);height:11%;padding:calc(1.35 * var(--lv-vh)) calc(.24 * var(--lv-vh)) calc(.2 * var(--lv-vh));border-top:1px solid #a2b5cf44;z-index:3}
+.lvWide #lvDriver div{display:grid;gap:calc(.4 * var(--lv-vh))}
+.lvWide #lvDriver strong{font:700 calc(2.33 * var(--lv-vh)) var(--display);color:#dcf3ff}
+.lvWide #lvDriver small{color:#b9c6d2;font:500 calc(1.95 * var(--lv-vh)) var(--display)}
 .lvWide #lvDriver.storm strong{color:#ffb08e}
-.lvWide .lvPulse{height:4.5vh;width:6vh;display:flex;align-self:center;color:#8bceef;background:repeating-linear-gradient(90deg,currentColor 0 1.12vh,transparent 1.12vh 1.57vh);clip-path:inset(26% 0)}
+.lvWide .lvPulse{height:calc(4.5 * var(--lv-vh));width:calc(6 * var(--lv-vh));display:flex;align-self:center;color:#8bceef;background:repeating-linear-gradient(90deg,currentColor 0 calc(1.12 * var(--lv-vh)),transparent calc(1.12 * var(--lv-vh)) calc(1.57 * var(--lv-vh)));clip-path:inset(26% 0)}
 .lvWide .storm .lvPulse{color:#ff673e;clip-path:polygon(0 74%,25% 74%,25% 52%,50% 52%,50% 28%,75% 28%,75% 1%,100% 1%,100% 100%,0 100%)}
 .lvWide #start .top .actions{justify-content:flex-start}
 .lvWide #start #headline{transform:none}
@@ -970,7 +970,7 @@ body:has(#overlay:not([hidden]) #powerView) #world{opacity:0}
 .lvDisplay #overlay:not(:has(.showroom)){background:linear-gradient(90deg,#010711e8,#04081272 68%,#01051055)}
 .lvDisplay #overlay .panel:not(.showroom){justify-self:start;align-self:center;max-width:calc(var(--lv-zone)/var(--lv-scale));margin-left:var(--desk);margin-right:0;zoom:var(--lv-scale);max-height:calc((var(--lv-h) - var(--top) - var(--bot))/var(--lv-scale) - 36px);overscroll-behavior:contain;touch-action:pan-y}
 .lvDisplay #overlay .showroom{margin:0;justify-self:stretch;width:100%;max-width:none}
-.lvDisplay #overlay .showroom .row{justify-content:flex-start;gap:25px;margin-left:1.5vh;width:max-content}
+.lvDisplay #overlay .showroom .row{justify-content:flex-start;gap:25px;margin-left:calc(1.5 * var(--lv-vh));width:max-content}
 .lvDisplay #overlay .showroom .row .actions{margin-left:0}
 .lvDisplay #overlay .showroom button{min-height:48px;min-width:66px}
 .lvDisplay #loading>div{margin-right:auto;margin-left:var(--lv-inset);width:var(--lv-zone)}
@@ -999,37 +999,37 @@ body:has(#overlay:not([hidden]) #powerView) #world{opacity:0}
 .lvDisplay #salon #bayBottom button{padding:0 10px;min-width:0;flex:1;min-height:54px;white-space:nowrap;font-size:17px;justify-content:center}
 .lvDisplay #salon #doorHint button{font-size:16.5px;flex:1 0 auto}
 .lvDisplay #salon #doorHint button:only-child{flex:0 1 100%}
-.lvDisplay #salon #bayStick{bottom:max(22vh,calc(154px * var(--lv-scale)));left:max(4.2vh,var(--left))}
+.lvDisplay #salon #bayStick{bottom:max(calc(22 * var(--lv-vh)),calc(154px * var(--lv-scale)));left:max(calc(4.2 * var(--lv-vh)),var(--left))}
 .lvDisplay[data-lv-side=left] #salon #remote{left:var(--desk);right:auto;width:var(--dock-width);top:90px;zoom:var(--lv-scale);max-height:calc((var(--lv-h) - var(--top) - var(--bot))/var(--lv-scale) - 188px);padding:13px 17px;overscroll-behavior:contain;touch-action:pan-y}
 .lvDisplay #salon.panelOn :is(#bayPaint,#bayPick,#bayStick,#doorHint){display:none!important}
-.lvDisplay #salon #bayShow{right:auto;left:var(--lv-inset);font-size:2.52vh;min-height:7vh;padding:0 2.1vh;top:max(3vh,var(--top));opacity:.9}
+.lvDisplay #salon #bayShow{right:auto;left:var(--lv-inset);font-size:calc(2.52 * var(--lv-vh));min-height:calc(7 * var(--lv-vh));padding:0 calc(2.1 * var(--lv-vh));top:max(calc(3 * var(--lv-vh)),var(--top));opacity:.9}
 .lvDisplay #salon.silent #bayTop,.lvDisplay #salon.silent #bayBottom,.lvDisplay #salon:not(.silent) #bayShow{display:none!important}
-.lvDisplay #salon #bayTip{bottom:3.6vh;left:50%;max-width:40%;line-height:1.3;transform:translateX(-50%)}
+.lvDisplay #salon #bayTip{bottom:calc(3.6 * var(--lv-vh));left:50%;max-width:40%;line-height:1.3;transform:translateX(-50%)}
 .lvWide #padHud{left:var(--desk);right:auto;bottom:201px}
 .lvWide #padHud[hidden]{display:none}
 @media(max-aspect-ratio:26/10){
  .lvDisplay #salon #bayTip{display:none}
  .lvDisplay #salon #bayBottom kbd{display:none}
 }
-.lvDisplay #pause{left:max(4.45vh,var(--left));right:auto}
-.lvSplit #touch{left:calc(var(--lv-dash) - 8vh);right:auto;width:16vh;height:16vh;bottom:7.3vh}
-.lvSplit #pad{left:var(--lv-inset);bottom:5vh;width:20vh;height:20vh}
+.lvDisplay #pause{left:max(calc(4.45 * var(--lv-vh)),var(--left));right:auto}
+.lvSplit #touch{left:calc(var(--lv-dash) - calc(8 * var(--lv-vh)));right:auto;width:calc(16 * var(--lv-vh));height:calc(16 * var(--lv-vh));bottom:calc(7.3 * var(--lv-vh))}
+.lvSplit #pad{left:var(--lv-inset);bottom:calc(5 * var(--lv-vh));width:calc(20 * var(--lv-vh));height:calc(20 * var(--lv-vh))}
 /* Keep the same stack of controls in the narrower driver window. */
-.lvSplit{--lv-rail:min(63vh,40vw);--lv-edge:var(--lv-inset);--lv-pic:33.75vw;--lv-beg:var(--lv-inset);--lv-end:var(--lv-inset)}
-.lvSplit #lvArt{background-position:10vw center;background-size:120vw auto;mask-image:linear-gradient(to bottom,transparent calc(50% - 16.8vw),#000 calc(50% - 11.9vw),#000 calc(50% + 12.7vw),transparent calc(50% + 16.8vw))}
+.lvSplit{--lv-rail:min(calc(63 * var(--lv-vh)),calc(40 * var(--lv-vw)));--lv-edge:var(--lv-inset);--lv-pic:calc(33.75 * var(--lv-vw));--lv-beg:var(--lv-inset);--lv-end:var(--lv-inset)}
+.lvSplit #lvArt{background-position:calc(10 * var(--lv-vw)) center;background-size:calc(120 * var(--lv-vw)) auto;mask-image:linear-gradient(to bottom,transparent calc(50% - calc(16.8 * var(--lv-vw))),#000 calc(50% - calc(11.9 * var(--lv-vw))),#000 calc(50% + calc(12.7 * var(--lv-vw))),transparent calc(50% + calc(16.8 * var(--lv-vw))))}
 .lvSplit #lvArt:after{background:linear-gradient(0deg,#070c13 0%,#070c13 9%,#070c13a8 19%,transparent 33%,transparent 68%,#070c13de 83%,#070c13 91%),linear-gradient(90deg,#070c13 0%,#070c13f5 21%,#070c1396 36%,transparent 49%)}
-.lvSplit #start #headline{top:3.9vh;width:16.3vh}
-.lvSplit #lvTag{top:12.6vh;left:calc(var(--lv-rail) + 8vh);right:auto}
-.lvSplit #start .top .logo{top:4.8vh;left:calc(var(--lv-rail) + 8vh);right:auto}
-.lvSplit #start .goal{left:calc(var(--lv-rail) + 8vh);right:auto;top:83%;font-size:2.35vh;gap:1.2vh;width:auto}
-.lvSplit #start .goal strong{font-size:3vh}
-.lvSplit #start .foot #record{bottom:12.7%;font-size:2vh}
-.lvSplit #lvPark{bottom:4.55vh;font-size:2.1vh}
+.lvSplit #start #headline{top:calc(3.9 * var(--lv-vh));width:calc(16.3 * var(--lv-vh))}
+.lvSplit #lvTag{top:calc(12.6 * var(--lv-vh));left:calc(var(--lv-rail) + calc(8 * var(--lv-vh)));right:auto}
+.lvSplit #start .top .logo{top:calc(4.8 * var(--lv-vh));left:calc(var(--lv-rail) + calc(8 * var(--lv-vh)));right:auto}
+.lvSplit #start .goal{left:calc(var(--lv-rail) + calc(8 * var(--lv-vh)));right:auto;top:83%;font-size:calc(2.35 * var(--lv-vh));gap:calc(1.2 * var(--lv-vh));width:auto}
+.lvSplit #start .goal strong{font-size:calc(3 * var(--lv-vh))}
+.lvSplit #start .foot #record{bottom:12.7%;font-size:calc(2 * var(--lv-vh))}
+.lvSplit #lvPark{bottom:calc(4.55 * var(--lv-vh));font-size:calc(2.1 * var(--lv-vh))}
 @media(max-aspect-ratio: 15/10){
  .lvSplit #start .foot #record{bottom:20%}
- .lvSplit #lvDriver small{font-size:1.7vh}
- .lvSplit #start .unit span{font-size:1.64vh}
- .lvSplit #start .attr b,.lvSplit #start #fleet .attr .gift{font-size:1.8vh}
+ .lvSplit #lvDriver small{font-size:calc(1.7 * var(--lv-vh))}
+ .lvSplit #start .unit span{font-size:calc(1.64 * var(--lv-vh))}
+ .lvSplit #start .attr b,.lvSplit #start #fleet .attr .gift{font-size:calc(1.8 * var(--lv-vh))}
 }
 .lvSplit #salon :is(#bayTop,#bayBottom,#bayPaint,#remote){--dock-width:min(555px,var(--lv-dock))}
 
@@ -1040,7 +1040,7 @@ body:has(#overlay:not([hidden]) #powerView) #world{opacity:0}
 #overlay .mixCredit{font-family:var(--display);letter-spacing:.052em;color:#ffc18d;margin-bottom:0}
 @media(max-width:570px){
  #overlay .roadMix{gap:7px}
- #overlay .roadMix .option{padding-inline:.43em;gap:.2em;font-size:clamp(11px,3.13vw,15px)}
+ #overlay .roadMix .option{padding-inline:.43em;gap:.2em;font-size:clamp(11px,calc(3.13 * var(--lv-vw)),15px)}
  #overlay .roadMix .option b{font-size:1em}
 }
 
@@ -1081,7 +1081,7 @@ body:has(#overlay:not([hidden]) #powerView) #world{opacity:0}
  .roadMix .mixStep{font-size:12px;gap:2px}
  .roadMix .mixStep span{padding-left:.2em;letter-spacing:0}
  .roadMix .mixStep b{font-size:12px;width:3em}
- .roadMix .mixStep button{width:clamp(25px,8vw,38px);height:35px;font-size:15px}
+ .roadMix .mixStep button{width:clamp(25px,calc(8 * var(--lv-vw)),38px);height:35px;font-size:15px}
  #overlay .mixCredit button{font-size:12px;padding:0 9px}
  #overlay .mixCredit b{font-size:14px}
  #overlay .mixCredit small{font-size:10px;letter-spacing:0}
@@ -1120,6 +1120,184 @@ body:has(#overlay:not([hidden]) #powerView) #world{opacity:0}
  .lvDisplay #overlay .panel [data-cmd=reroll]{min-height:53px}
  .lvDisplay #overlay .panel [data-cmd=slotPage],.lvDisplay #overlay .panel [data-cmd=padSkin]{min-height:48px}
 }
+
+/* The fullscreen WebView can change its visual bounds without changing 100vh. */
+html.lvDisplay :is(#world,#hud,#vignette,#salon,#loading,#overlay,#drive,#embers,#start,#evolutionShow,#afterParty){
+  box-sizing:border-box;top:0;left:0;bottom:auto;right:auto;width:var(--lv-w);height:var(--lv-h)
+}
+html.lvDisplay #start{
+  left:var(--left);top:var(--top);width:var(--lv-fit-w);height:var(--lv-fit-h)
+}
+html.lvDisplay #overlay{padding:var(--top) 0 var(--bot)}
+html.lvDisplay #overlay .panel.small .menuRow button{height:48px;min-height:48px}
+html.lvDisplay #overlay .panel:not(.showroom) h2{font-size:32px}
+html.lvDisplay #overlay .panel:not(.showroom) .head{padding-block:0 12px}
+html.lvDisplay #overlay .panel.small .fine{font-size:15.5px;line-height:1.53}
+html.lvDisplay #overlay .panel.small .fine+.fine{margin-top:9px}
+html.lvDisplay #overlay .panel .padMap{height:138px}
+html.lvDisplay #overlay .panel:not(.showroom) .garage .info canvas{height:242px}
+html.lvDisplay #overlay .panel:not(.showroom) .specimen canvas{height:224px}
+.lvDisplay #start #full[aria-pressed=true]{color:#ffb387;border-color:#ff9c60;background:#e36d3224}
+.lvDisplay:not(.lvSplit){
+  --lv-inset:calc(var(--left) + var(--lv-vh)*4);
+  --lv-rail:min(calc(var(--lv-vh) * 69 * var(--lv-ui)),calc(var(--lv-vw) * 24));
+  --lv-beg:calc(var(--lv-vh) * 6.2);--lv-end:calc(var(--lv-vh) * 6.2);
+  --lv-type:calc(var(--lv-vh) * var(--lv-ui))
+}
+.lvDisplay:not(.lvSplit) #start #lvArt{background-size:auto min(94%,calc(28.55 * var(--lv-vw)));background-position:50% 50%}
+.lvDisplay:not(.lvSplit) #start #lvArt:after{background:linear-gradient(0deg,#070c13 3.25%,#070c1360 11%,transparent 32%,transparent 72%,#070c1367 91%,#070c13 96.75%),linear-gradient(90deg,#060b12 0%,#09121dee 14%,#08121d89 24%,transparent 36%,transparent 63%,#0b131e82 76%,#070d16e6 88%,#070c13)}
+.lvDisplay:not(.lvSplit) #start #go{font-size:calc(3.8 * var(--lv-type))}
+.lvDisplay:not(.lvSplit) #start :is(#exhibit,.menuRow button){font-size:calc(2.78 * var(--lv-type))}
+.lvDisplay:not(.lvSplit) #start #fleet .unit strong{font-size:calc(2.51 * var(--lv-type))}
+.lvDisplay:not(.lvSplit) #start #fleet .unit span{font-size:calc(2.04 * var(--lv-type))}
+.lvDisplay:not(.lvSplit) #start #fleet .unit{gap:calc(.39 * var(--lv-vh))}
+.lvDisplay:not(.lvSplit) #start #fleet .attr :is(b,.gift){font-size:calc(2.16 * var(--lv-type))}
+.lvDisplay:not(.lvSplit) #start #fleet .fleetHead button{font-size:calc(2.38 * var(--lv-type));height:calc(6.45 * var(--lv-vh))}
+.lvDisplay:not(.lvSplit) #start #lvDriver strong{font-size:calc(2.54 * var(--lv-type))}
+.lvDisplay:not(.lvSplit) #start #lvDriver small{font-size:calc(2.06 * var(--lv-type))}
+.lvDisplay:not(.lvSplit) #start #lvDriver{top:85.5%}
+.lvDisplay:not(.lvSplit) #start .actions .sq{height:calc(7.6 * var(--lv-type));width:calc(7.9 * var(--lv-type))}
+.lvDisplay:not(.lvSplit) #start .actions .sq .ic{width:calc(3.55 * var(--lv-type));height:calc(3.55 * var(--lv-type))}
+.lvDisplay:not(.lvSplit) #start .actions #saveHub{width:auto;min-width:calc(16.7 * var(--lv-type))}
+.lvDisplay:not(.lvSplit) #start .actions #saveHub :is(span,b,em){font-size:calc(2.45 * var(--lv-type))}
+.lvDisplay:not(.lvSplit) #pause{top:calc(var(--top) + 2.8 * var(--lv-vh));left:calc(var(--left) + 3.7 * var(--lv-vh));width:calc(7.6 * var(--lv-type));height:calc(7.6 * var(--lv-type))}
+.lvDisplay:not(.lvSplit) #pad{width:calc(21.5 * var(--lv-type));height:calc(21.5 * var(--lv-type));left:calc(var(--lv-pad) - var(--lv-type)*10.75);bottom:calc(var(--bot) + var(--lv-vh)*5.7)}
+.lvDisplay:not(.lvSplit) #touch{width:calc(var(--lv-type)*16.6);height:calc(var(--lv-type)*16.6);left:calc(var(--lv-dash) - var(--lv-type)*8.3);bottom:calc(var(--bot) + var(--lv-vh)*8.15)}
+.lvDisplay:not(.lvSplit) #touch span{font-size:calc(2.86 * var(--lv-type))}
+.lvDisplay:not(.lvSplit) #salon #bayStick{width:calc(21.5 * var(--lv-type));height:calc(21.5 * var(--lv-type))}
+
+/* Driver-side settings. A panel is scaled only once, even at native density. */
+#lvInsets{padding:var(--top) var(--right) var(--bot) var(--left)}
+html.lvDisplay #overlay:has(.lvPrefs){
+  backdrop-filter:none;background:linear-gradient(90deg,#02060cec,#02060c8f 39%,#0000 57%)
+}
+html.lvDisplay #overlay .panel.lvPrefs{
+  display:grid;gap:18px;width:960px;padding:23px 26px 25px;color:#f8f9fb;
+  border:1px solid #a7c1d539;border-top:3px solid #ff603c;border-radius:10px;
+  background:linear-gradient(120deg,#16202c,#0a111b 66%);box-shadow:0 12px 60px #0009;
+  font:600 17px var(--display);font-variant-numeric:tabular-nums;scrollbar-width:thin
+}
+#overlay .lvPrefs button{font-size:17px;min-height:48px;line-height:1.22;letter-spacing:.025em;white-space:nowrap}
+#overlay .lvPrefs button:focus-visible{outline:2px solid #ffd3a4;outline-offset:1px}
+#overlay .lvSettingsHead,#overlay .lvSettingsEnd{display:flex;align-items:center;gap:14px}
+#overlay .lvSettingsHead h2{font:900 32px/1.3 var(--display);margin-right:auto}
+#overlay .lvSettingsHead .sq{width:50px;height:48px}
+#overlay .lvSettingsEnd .major{flex:1;font-size:20px;min-height:54px;margin:0}
+#overlay .lvSettingsEnd .partyReplay{margin:0;width:auto;padding-inline:18px}
+ #overlay .lvPrefs .lvColumns{display:grid;grid-template-columns:1.28fr 1fr;gap:25px;border-block:1px solid #dfeeff24;padding-block:18px}
+#overlay .lvPrefs .lvVideo,#overlay .lvPrefs .lvAudio{display:flex;flex-direction:column;gap:11px;min-width:0}
+#overlay .lvPrefs .lvAudio{padding-left:23px;border-left:1px solid #dfeeff24}
+#overlay .lvPrefs .lvReadout{display:flex;justify-content:space-between;gap:10px;color:#a9bace;line-height:29px;white-space:nowrap}
+#overlay .lvReadout b{color:#f6fcff;font:700 19px var(--mono);margin-left:5px}
+#overlay .lvPrefs .lvSteps{display:grid;grid-template-columns:1.05fr repeat(3,1fr);gap:5px;align-items:center}
+#overlay .lvSteps button,#overlay .lvPrefs .lvToggle{border:1px solid #c3dbf02b;border-radius:5px;background:#bed8f30a;color:#ccd6e2}
+#overlay .lvSteps button[aria-pressed=true]{background:#ad3e203d;border-color:#ff6b46;color:#ffbd99;box-shadow:inset 0 -2px #ff6038}
+#overlay .lvPrefs .lvVideo p{color:#afc0d0;line-height:24px;font-weight:500;font-size:16px}
+#overlay .lvPrefs .option{border-bottom:0;border-top:1px solid #ddeeff20;min-height:46px;padding:6px 0}
+#overlay .lvPrefs .option b,#overlay .lvPrefs .mixCredit b{font-size:17px}
+#overlay .lvPrefs .lvToggles{display:grid;gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#overlay .lvPrefs .lvToggle{display:flex;align-items:center;justify-content:space-between;gap:6px;padding-inline:12px;font-size:16px}
+#overlay .lvPrefs .lvToggle b{color:#a6b1bc}
+#overlay .lvPrefs .lvToggle[aria-pressed=true] b{color:#8ff0d9}
+#overlay .lvPrefs .roadMix{grid-template-columns:1fr;gap:6px}
+#overlay .lvPrefs .mixStep{font-size:17px;gap:9px}
+#overlay .lvPrefs .mixStep button{min-width:56px;height:48px;font-size:22px}
+#overlay .lvPrefs .mixStep span{padding-left:0}
+#overlay .lvPrefs .mixCredit{margin:0 0 4px;padding:3px 0 13px}
+#overlay .lvPrefs .mixCredit button{padding-inline:12px}
+#overlay .lvPrefs .mixCredit small{font-size:13px}
+#overlay .lvPrefs .lvToggle:hover,#overlay .lvPrefs .lvSteps button:hover{border-color:#f9d3bd96}
+
+/* Panels use reference-plane measurements. Avoid the landscape phone's
+   height breakpoints at high DPR, where CSS height can be only 360px. */
+html.lvDisplay:not(.lvSplit) #touch::before{inset:0;mask:radial-gradient(closest-side,transparent 93%,#000 94%)}
+html.lvDisplay:not(.lvSplit) #overlay .panel:is(.upgrade,.lvPrefs,.finish){
+  zoom:var(--lv-card-scale);max-width:calc(var(--lv-zone) / var(--lv-card-scale));
+  max-height:calc(var(--lv-fit-h) / var(--lv-card-scale) - 32px);margin-left:calc(var(--lv-inset) / var(--lv-card-scale))
+}
+html.lvDisplay:not(.lvSplit) #overlay .panel.lvPrefs{gap:15px;padding:20px 24px}
+html.lvDisplay:not(.lvSplit) #overlay .lvPrefs .lvColumns{gap:22px;padding-block:15px}
+html.lvDisplay:not(.lvSplit) #overlay .lvPrefs .lvVideo,html.lvDisplay:not(.lvSplit) #overlay .lvPrefs .lvAudio{gap:10px}
+html.lvDisplay:not(.lvSplit) #overlay .panel.lvPrefs .mixStep button{height:48px}
+.lvDisplay:not(.lvSplit) #overlay :is(.upgrade,.finish,.lvPause) .head>div{display:block}
+.lvDisplay:not(.lvSplit) #overlay :is(.upgrade,.finish,.lvPause) .head small{display:block;margin:0 0 5px;font-size:13px;line-height:1.22;letter-spacing:1.5px}
+.lvDisplay:not(.lvSplit) #overlay :is(.upgrade,.finish,.lvPause) .head h2{font-size:32px;line-height:1.22}
+html.lvDisplay:not(.lvSplit) #overlay .upgrade{width:1070px;padding:7px 6px}
+.lvDisplay:not(.lvSplit) #overlay .upgrade .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:18px 0}
+.lvDisplay:not(.lvSplit) #overlay .upgrade .mod{padding:17px;gap:11px;display:flex;min-height:350px}
+.lvDisplay:not(.lvSplit) #overlay .upgrade .mod .cap{font-size:14px;min-height:25px;white-space:nowrap;justify-content:space-between}
+.lvDisplay:not(.lvSplit) #overlay .upgrade .mod .cap b{font-size:12px;padding:4px 6px}
+.lvDisplay:not(.lvSplit) #overlay .upgrade .mod .symbol{position:static;font-size:44px;padding:6px}
+.lvDisplay:not(.lvSplit) #overlay .upgrade .mod h3{font-size:23px}
+.lvDisplay:not(.lvSplit) #overlay .upgrade .mod .fine{font-size:16px;line-height:1.52;margin:0}
+.lvDisplay:not(.lvSplit) #overlay .upgrade .recipe,.lvDisplay:not(.lvSplit) #overlay .upgrade .boostView{padding-top:11px;gap:6px 2px}
+.lvDisplay:not(.lvSplit) #overlay .upgrade .part{padding:5px 1px}
+.lvDisplay:not(.lvSplit) #overlay .upgrade .part b{font-size:14.5px}
+.lvDisplay:not(.lvSplit) #overlay .upgrade :is(.part,.outcome,.boostView) small{font-size:12.5px}
+.lvDisplay:not(.lvSplit) #overlay .upgrade .outcome{gap:5px;padding:5px 3px 0;min-height:26px}
+.lvDisplay:not(.lvSplit) #overlay .upgrade .outcome strong{font-size:16px}
+.lvDisplay:not(.lvSplit) #overlay .upgrade .levelBottom b{font-size:15px}
+.lvDisplay:not(.lvSplit) #overlay .upgrade .levelBottom span{display:inline;font-size:14px}
+.lvDisplay:not(.lvSplit) #overlay .upgrade .levelBottom .alt{min-height:52px;font-size:17px;padding:7px 21px}
+html.lvDisplay:not(.lvSplit) #overlay .panel.small:is(.finish,.lvPause){width:860px}
+.lvDisplay:not(.lvSplit) #overlay :is(.finish,.lvPause) .stats{margin:14px 0;font-size:15px}
+.lvDisplay:not(.lvSplit) #overlay :is(.finish,.lvPause) .stats b{font-size:26px}
+.lvDisplay:not(.lvSplit) #overlay :is(.finish,.lvPause) .loadout{font-size:15px;padding-top:9px;margin:8px 0 13px;line-height:1.86}
+.lvDisplay:not(.lvSplit) #overlay :is(.finish,.lvPause) .traitBadge{margin:6px 0;padding:8px 12px;font-size:15px}
+.lvDisplay:not(.lvSplit) #overlay :is(.finish,.lvPause) .traitBadge small{font-size:14px}
+html.lvDisplay:not(.lvSplit) #overlay .panel.small:is(.finish,.lvPause) .fine{font-size:16px;margin:10px 0;line-height:1.56}
+.lvDisplay:not(.lvSplit) #overlay :is(.finish,.lvPause) .menuRow{margin-top:9px;gap:12px}
+html.lvDisplay:not(.lvSplit) #overlay .panel.small:is(.finish,.lvPause) .menuRow button{font-size:17px;min-height:52px}
+.lvDisplay:not(.lvSplit) #overlay .finish:has(.awardTile){display:grid;grid-template-columns:1.3fr 1fr;column-gap:14px;align-items:stretch}
+.lvDisplay:not(.lvSplit) #overlay .finish:has(.awardTile)>*{grid-column:1 / -1}
+.lvDisplay:not(.lvSplit) #overlay .finish:has(.awardTile) .awardTile{grid-column:1;grid-row:3 / 5;margin:0;gap:2%;padding:8px}
+.lvDisplay:not(.lvSplit) #overlay .finish .awardTile img{max-height:104px}
+.lvDisplay:not(.lvSplit) #overlay .finish .awardTile strong{font-size:25px}
+.lvDisplay:not(.lvSplit) #overlay .finish .awardTile small,.lvDisplay:not(.lvSplit) #overlay .finish .awardTile span{font-size:13.5px}
+.lvDisplay:not(.lvSplit) #overlay .finish:has(.awardTile) .claim{grid-column:2;grid-row:3 / 5;align-self:center;height:56px}
+.lvDisplay:not(.lvSplit) #overlay .finish:has(.partyReplay) .claim{grid-row:3;align-self:stretch;height:auto}
+.lvDisplay:not(.lvSplit) #overlay .finish:has(.awardTile) .partyReplay{grid-column:2;grid-row:4;margin:10px 0 0}
+.lvDisplay:not(.lvSplit) #overlay .finish .partyReplay{min-height:49px}
+
+/* The guide fits one driver-side screen. Its tip lives under the list so it
+   never pushes the preview past the lower edge. */
+html.lvDisplay:not(.lvSplit) #overlay .panel:not(.showroom):is(:has(.codex),:has(.garage),.padGuide){
+  zoom:var(--lv-card-scale);width:995px;max-width:calc(var(--lv-zone) / var(--lv-card-scale));
+  max-height:calc(var(--lv-fit-h) / var(--lv-card-scale) - 34px);margin-left:calc(var(--lv-inset) / var(--lv-card-scale));
+}
+html.lvDisplay:not(.lvSplit) #overlay .panel:has(.codex){
+  display:grid;grid-template-columns:.91fr 1.15fr;
+  grid-template-rows:auto auto auto 1fr;column-gap:20px;align-content:start;padding-block:0
+}
+.lvDisplay:not(.lvSplit) #overlay .panel:has(.codex)>:is(.head,.tabs){grid-column:1/-1}
+.lvDisplay:not(.lvSplit) #overlay .panel:has(.codex) .head small{font-size:13px;margin-bottom:4px}
+.lvDisplay:not(.lvSplit) #overlay .panel:has(.codex) .head h2{font-size:30px}
+.lvDisplay:not(.lvSplit) #overlay .panel:has(.codex) .tab{min-height:45px;font-size:16px;padding-block:8px}
+.lvDisplay:not(.lvSplit) #overlay .codex{display:contents}
+.lvDisplay:not(.lvSplit) #overlay .codex .list{grid-column:1;grid-row:3;align-self:start}
+.lvDisplay:not(.lvSplit) #overlay .codex .list .item{height:47px;font-size:16px;line-height:1.3;padding:4px 10px}
+.lvDisplay:not(.lvSplit) #overlay .panel:has(.codex)>.fine{grid-column:1;grid-row:4;margin:10px 0 0;font-size:15px;line-height:1.65}
+.lvDisplay:not(.lvSplit) #overlay .codex .info{grid-column:2;grid-row:3 / span 2;align-self:start;padding:12px 17px;min-height:248px}
+.lvDisplay:not(.lvSplit) #overlay .codex .info h3{font-size:22px;line-height:1.18}
+.lvDisplay:not(.lvSplit) #overlay .codex .info .tag{font-size:13px;margin:5px 0 6px}
+.lvDisplay:not(.lvSplit) #overlay .codex .info .fine{line-height:1.46;margin:7px 0;font-size:15px}
+html.lvDisplay:not(.lvSplit) #overlay .panel:not(.showroom) .codex .info .reel #powerView{max-height:none;height:171px;aspect-ratio:auto}
+html.lvDisplay:not(.lvSplit) #overlay .panel:not(.showroom) .codex .info .reelbar{margin:6px 0}
+.lvDisplay:not(.lvSplit) #overlay .codex .info .recipe{padding-top:8px;gap:3px}
+.lvDisplay:not(.lvSplit) #overlay .codex .info .part{padding:3px 0}
+.lvDisplay:not(.lvSplit) #overlay .codex .info .outcome{padding:4px 4px 1px}
+.lvDisplay:not(.lvSplit) #overlay .panel:has(.garage) .garage>.info{min-height:0}
+html.lvDisplay:not(.lvSplit) #overlay .panel:has(.garage) .garage>.info canvas{height:303px}
+html.lvDisplay:not(.lvSplit) #overlay .panel:has(.garage) .head{padding-bottom:7px}
+html.lvDisplay:not(.lvSplit) #overlay .panel:has(.garage) .head small{margin-bottom:4px}
+html.lvDisplay:not(.lvSplit) #overlay .panel:has(.garage) .fine{margin-block:8px;line-height:1.5}
+
+html.lvDisplay:not(.lvSplit) #overlay .panel:not(.showroom):has(.codex){padding-block:0}
+html.lvDisplay:not(.lvSplit)[data-lv-size=large] #overlay .panel:not(.showroom) .codex .info .reel #powerView{height:156px}
+html.lvDisplay:not(.lvSplit)[data-lv-size=large] #overlay .panel:not(.showroom) .codex .info:has(.boostView) .reel #powerView{height:140px}
+html.lvDisplay:not(.lvSplit) #overlay .codex .info:has(.boostView) .fine{line-height:1.4;margin-block:4px}
+html.lvDisplay:not(.lvSplit) #overlay .codex .info .boostView{padding-top:5px;gap:3px}
+html.lvDisplay:not(.lvSplit) #overlay .codex .info .boostView>div{padding-block:3px}
 
 /* Kinetic typography and the live 3D view share a single full-bleed stage. */
 .inEvolution #hud,.inEvolution #vignette,.inEvolution #padHud{visibility:hidden}
@@ -1437,7 +1615,7 @@ function newRun(){
  const driver=allowedDriver(selected),spec=cars[driver],ammo=Array(W.length).fill(0);ammo[spec.load]=1;
  return {mode:'run',driver,flood:!!opts.flood,reborn:false,drain:0,drainBudget:drainPerSecond,drainNext:0,drainTotal:0,drainPop:0,drainAt:0,reinforce:[],rank:0,carry:[0,0,0,0],salvage:0,rush:0,scrape:0,medic:opts.flood?11:20,lockGate:0,acidGate:0,t:0,x:0,z:0,vx:0,vz:0,ang:PI,hp:spec.life,maxHp:spec.life,hurt:0,blink:0,dash:0,burst:0,dashCount:0,dashCredit:0,dashHeal:0,dashAt:-5,dashLife:dashTime,cd:0,still:0,kill:0,bosskills:0,stage:0,xp:0,level:1,need:xpRequirement(1),ammo,skills:Array(P.length).fill(0),timer:Array(W.length).fill(0),up:[],rerolls:3,spawn:intervalFor(opts.flood),id:0,regen:10,pack:22,magnet:0,flash:0,shake:0,mon:[],loot:[],shots:[],haz:[],forms:[],fx:[],gibs:[],stains:[],nums:[],notices:[],trail:[],orbit:[],best:0}
 }
-let g,opts={flood:false,driver:2,padSkin:'auto',blood:true,shake:true,nums:true,sound:true,music:true,effectsLevel:85,musicLevel:35,musicTrack:0,quality:1}, input={x:0,z:0,dash:false},sfx=()=>{},screenChange=()=>{},onEvolution=()=>false;
+let g,opts={flood:false,driver:2,padSkin:'auto',blood:true,shake:true,nums:true,sound:true,music:true,effectsLevel:85,musicLevel:35,musicTrack:0,quality:1,lvQuality:1,lvView:1,lvUI:1}, input={x:0,z:0,dash:false},sfx=()=>{},screenChange=()=>{},onEvolution=()=>false;
 const evolved=i=>g.ammo[i]>=weaponMax&&g.skills[W[i][4]]>0;
 function stats(){
  let p=g.skills,park=g.still>=.35?p[0]:0;
@@ -2031,9 +2209,11 @@ const normalHP=E.map(e=>Math.ceil(e[2]*1.18));
 const healthAt=(k,t,flood)=>normalHP[k]*(k>=10?1:1+.00162*t)*(flood?2:1);
 const collisionDamage=(k,moving=false)=>Math.ceil(E[k][5]*(moving&&k<10?1.15:1.4));
 function viewportUnit(w,h){
- let z=min(w/(touch?20.6:22.4),h/(touch?20.4:21.75));
- // Keep the same vertical lane width on panoramas. Physics and the renderer share this scale.
- return panoramic.wide?max(z,w/116,h/52):max(z,w/51,h/52)
+ // A full-width view opens up both axes in the same units. Do not zoom
+ // back in when a controller connects or the touch overlay goes away.
+ if(panoramic.wide)return max(h/([23.2,27.2,31.2][opts.lvView]||27.2),w/160);
+ const z=min(w/(touch?20.6:22.4),h/(touch?20.4:21.75));
+ return max(z,w/51,h/52)
 }
 function bounds(){
  const unit=viewportUnit(width,height);
@@ -2080,10 +2260,13 @@ function floodPressure(t){
 }
 function feedPerimeter(highest){
  const [hw,hh]=bounds(),depth=hh*2,span=hw*2;
- const perimeter=2*(span+depth);
+ // Keep the original 20.4-high flood budget in simulation units. Only the
+ // actual arrival coordinates depend on zoom, never the reinforcement clock.
+ const rate=panoramic.wide?Math.min(1,20.4/(depth*.804)):1;
+ const perimeter=2*(span+depth)*rate;
  // Budget includes the off-camera waiting band, not just visible enemies.
  const pressure=floodPressure(g.t);
- let free=Math.round((span*depth*1.10+perimeter*3.71)*pressure)-g.mon.length;
+ let free=Math.round((span*depth*rate*rate*1.10+perimeter*3.71)*pressure)-g.mon.length;
  if(free<=0)return;
  const t=g.t,phase=g.rank++,vx=g.vx,vz=g.vz,driveX=clamp(vx,-16,16),driveZ=clamp(vz,-16,16);
  const toward=[-driveZ,driveX,driveZ,-driveX];
@@ -2092,7 +2275,7 @@ function feedPerimeter(highest){
  for(let edge=0;edge<4;edge++){
    const len=(edge&1)?depth:span;
    const flux=max(.68,5.3+toward[edge]);
-   const shots=len*flux*floodInterval*1.11*pressure+g.carry[edge];
+   const shots=len*rate*flux*floodInterval*1.11*pressure+g.carry[edge];
    const n=Math.floor(shots);g.carry[edge]=shots-n;
    demand.push(n);total+=n
  }
@@ -3640,6 +3823,7 @@ function evolutionArt({put,quad,over,under,line,floor,shadow,glow,M,motors,pyro,
 function initGL(canvas){
  const gl=canvas.getContext('webgl2',{alpha:false,antialias:true,depth:true,powerPreference:'high-performance'});
  if(!gl)throw Error('此浏览器未能启动 WebGL 2，请打开浏览器硬件加速后重新载入。');
+ panoramic.limits(gl);
  const {FLOAT,TRIANGLES,ARRAY_BUFFER,TEXTURE_2D,BLEND,DEPTH_TEST}=gl;
  const camVars=`uniform vec4 camera;uniform vec4 view;
  vec4 project(vec3 p){
@@ -3918,7 +4102,7 @@ function initGL(canvas){
  if(m.b)quad(over,11,m.x,.1,m.z,m.r*1.72,m.r*1.72,g.t,'ff5534',.69);
  const dx=m.x-g.x,dz=m.z-g.z;
  if(abs(m.x-xx)*z>width*.5+(arrivalR[m.k]+1)*z||abs(m.z-zz)*z*.804>height*.56+(arrivalB[m.k]+1)*z)continue;
- const far=!m.b&&(!opts.quality||dx*dx+dz*dz>(panoramic.quality>=2?12:43));
+ const far=!m.b&&(!(panoramic.wide?opts.lvQuality:opts.quality)||dx*dx+dz*dz>(panoramic.quality>=2?12:43));
  let variation=(m.id*197%271)/271;
  const size=m.b?1:(g.flood?1.144:1)*(.94-min(.135,(m.r-.54)*.41))*(.9+.2*((m.id*47%71)/71));
  monster(m.k,m.x,m.z,m.a+.115*sin(m.walk*.48+m.id),m.walk,m.hit>0?.47:m.ice>0?-1:2+variation,size,far)
@@ -4842,7 +5026,7 @@ function positionOrbit(q){
  q.stand=q.pos[1];
  const tilt=abs(vertical),aspect=width/height;
  const halfW=(s.L*.5+.855)*max(.862, .73+.27*abs(sin(q.yaw)));
- const halfH=1.789+1.636*tilt;
+ const halfH=(1.789+1.636*tilt)*(panoramic.wide?1.11:1);
  return 2*Math.atan(max(halfH,halfW/aspect)/r)/D2R
 }
 
@@ -5380,12 +5564,12 @@ function garageLoop(now,dt){
  q.dir=motionVec(q.yaw,q.pitch);
  const portrait=width/height<.86;
  let target=q.baseFov;
- if(!q.orbit&&!q.walked&&q.seat===-1&&!q.wide&&q.baseFov!==65)target=clamp(2*Math.atan(.45*height/width)/D2R,42.5,98);
+ if(!q.orbit&&!q.walked&&q.seat===-1&&!q.wide&&q.baseFov!==65)target=clamp(2*Math.atan(.45*height/width)/D2R,panoramic.wide?45:42.5,98);
  else if(q.wide&&!q.walked)target=max(51,2*Math.atan(.987*height/width)/D2R);
  else if(q.seat!==-1&&q.seat!==-8&&q.seat!==-9){
    target+=portrait?(q.seat<=-2?27:16):0;
    const spread=clamp((width/height-1.82)/1.04,0,1);
-   target*=1-spread*(q.seat>=0?.209:q.seat===-5?.137:.167)
+   target*=1-spread*(q.seat>=0?.095:q.seat===-5?.076:.11)
  }
  q.fov=clamp(target*q.zoom,q.orbit?8:19,q.orbit?142:q.wide?136:portrait&&q.seat<=-2?124:111)*D2R;
  try{
@@ -5691,16 +5875,20 @@ function previewPower(now,cut=null){
      g.demoX=[0,0,0,0,0,0,0,2.4,0,0,0,.6][i];g.demoZ=.68;
      engine.frame(w,h);return
    }
-   const scale=min(1.75,dpr,world.width/cv.clientWidth,world.height/cv.clientHeight);
-   const w=min(world.width,max(1,Math.round(cv.clientWidth*scale))),h=min(world.height,max(1,Math.round(cv.clientHeight*scale)));
+   const box=cv.getBoundingClientRect();
+   const tw=panoramic.enabled?box.width:cv.clientWidth,th=panoramic.enabled?box.height:cv.clientHeight;
+   if(!tw||!th)return;
+   const scale=min(panoramic.enabled?dpr:min(1.75,dpr),world.width/tw,world.height/th);
+   const w=min(world.width,max(1,Math.round(tw*scale))),h=min(world.height,max(1,Math.round(th*scale)));
    if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
    engine.frame(w,h);
    let c=cv.getContext('2d');
    c.drawImage(world,0,world.height-h,w,h,0,0,w,h);
    if(i===W.length){
+      c.save();if(panoramic.enabled){const u=clamp(w/463,.65,4);c.scale(u,u)}
       c.fillStyle='#091520db';c.fillRect(10,10,145,25);
       c.font='bold 13px "Microsoft YaHei",sans-serif';c.fillStyle='#9dffcc';
-      c.fillText('撞击 '+g.dashCount+' 次　耐久 +'+g.dashHeal,17,28)
+      c.fillText('撞击 '+g.dashCount+' 次　耐久 +'+g.dashHeal,17,28);c.restore()
    }
  }finally{g=live;rand=roll}
 }
@@ -6288,6 +6476,8 @@ function createProfiles(){
      for(const k of ['musicLevel','effectsLevel'])if([0,15,25,35,50,65,75,85,100].includes(cfg[k]))o[k]=cfg[k];
      if(Number.isInteger(cfg.musicTrack)&&cfg.musicTrack>=0&&cfg.musicTrack<roadAudio.songs.length)o.musicTrack=cfg.musicTrack;
      if([true,false,0,1].includes(cfg.quality))o.quality=!!cfg.quality;
+     if(!o.quality)o.lvQuality=0;
+     for(const k of ['lvQuality','lvView','lvUI'])if([0,1,2].includes(cfg[k]))o[k]=cfg[k];
      if(['ps','xb','auto'].includes(cfg.padSkin))o.padSkin=cfg.padSkin;
      if([0,1,2].includes(cfg.driver))o.driver=cfg.driver
    }
@@ -6458,24 +6648,73 @@ const panoramic=(()=>{
    '<div id="lvPark">仅限安全驻车后游玩</div>'+
    '<div id="lvDriver"><span class="lvPulse" aria-hidden="true"></span><div><strong></strong><small></small></div></div>');
    const tip=document.createElement('div');tip.id='lvNote';tip.setAttribute('role','status');tip.hidden=true;document.body.append(tip);
-   document.addEventListener('fullscreenchange',()=>{if(on)requestAnimationFrame(resize)});
-   if(window.visualViewport)visualViewport.addEventListener('resize',()=>{
-     if(on&&page!=='profiles'&&Math.abs(visualViewport.scale-1)<.01&&(Math.abs(visualViewport.width-width)>1||Math.abs(visualViewport.height-height)>1))resize()
-   });
+   const inset=document.createElement('i');inset.id='lvInsets';inset.hidden=true;document.body.append(inset)
  }
  let noteTimer;
+ // All coordinates stay in CSS pixels. Changing the render target never changes
+ // the camera, the hit rectangles or the dimensions used by the simulation.
+ const nativeFull=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+ const supported=()=>!!(root.requestFullscreen||root.webkitRequestFullscreen||root.webkitRequestFullScreen);
+ const getDpr=()=>Math.max(.5,Math.min(5,window.devicePixelRatio||1));
+ const levels=[1,.885,.75,.625,.5];
+ let armedResize=false,queued=0,tail=0,dpiQuery,previous='',reviewAt=0;
+ let fitW,fitH,panelUI=1,ui=1,limitX=6144,limitY=4096;
+ function viewport(){
+   const v=window.visualViewport,iw=Math.max(1,innerWidth),ih=Math.max(1,innerHeight);
+   const useV=v&&Math.abs(v.scale-1)<.015&&!(page==='profiles'&&document.activeElement?.matches('input,textarea'));
+   const w=useV?Math.min(iw,v.width||iw):iw,h=useV?Math.min(ih,v.height||ih):ih;
+   const auto=w/h>=2.48&&w>=960&&h>=270&&(h>=390||w>=1160||getDpr()>=1.5);
+   const enabled=!off&&(forced||auto)&&w/h>=1.23&&h>=(w/h>=3&&w>=960?270:300)&&w>=612;
+   return [Math.round(enabled?w:iw),Math.round(enabled?h:ih),enabled]
+ }
+ function signature(m){
+   return [...m,getDpr(),nativeFull(),mode,opts.lvQuality,opts.lvView,opts.lvUI,opts.quality].join('|')
+ }
+ function flushViewport(){
+   queued=0;
+   if(signature(viewport())!==previous){
+     resize();
+     if(page==='settings')settings()
+   }
+ }
+ function schedule(){
+   if(!queued)queued=requestAnimationFrame(flushViewport);
+   clearTimeout(tail);tail=setTimeout(flushViewport,220)
+ }
+ function armDensity(){
+   if(dpiQuery){
+     if(dpiQuery.removeEventListener)dpiQuery.removeEventListener('change',densityChange);
+     else dpiQuery.removeListener?.(densityChange)
+   }
+   dpiQuery=matchMedia('(resolution: '+(window.devicePixelRatio||1)+'dppx)');
+   if(dpiQuery.addEventListener)dpiQuery.addEventListener('change',densityChange);
+   else dpiQuery.addListener?.(densityChange)
+ }
+ function densityChange(){armDensity();schedule()}
+ function listen(){
+   if(armedResize)return;
+   armedResize=true;
+   for(const k of ['resize','orientationchange','pageshow'])window.addEventListener(k,schedule);
+   for(const k of ['fullscreenchange','webkitfullscreenchange','visibilitychange'])document.addEventListener(k,schedule);
+   window.visualViewport?.addEventListener('resize',schedule);
+   window.screen?.orientation?.addEventListener?.('change',schedule);
+   armDensity()
+ }
  function info(s){
    if(!$('lvNote'))return;
    const box=$('lvNote');box.textContent=s;box.hidden=false;
    clearTimeout(noteTimer);noteTimer=setTimeout(()=>box.hidden=true,3500)
  }
  function full(){
-   const leave=!!document.fullscreenElement;
-   const fail=()=>info('当前窗口不支持网页全屏，可使用系统提供的窗口大小。');
+   const leave=nativeFull();
+   const fail=()=>{bind();info('当前窗口不支持网页全屏，请使用系统提供的全屏功能。')};
    try{
-     if(!leave&&!document.documentElement.requestFullscreen){fail();return}
-     const r=leave?document.exitFullscreen():document.documentElement.requestFullscreen();
-     if(r && r.catch)r.catch(fail)
+     const fn=leave?(document.exitFullscreen||document.webkitExitFullscreen||document.webkitCancelFullScreen):
+       (root.requestFullscreen||root.webkitRequestFullscreen||root.webkitRequestFullScreen);
+     if(!fn){fail();return}
+     const result=fn.call(leave?document:root);
+     if(result?.then)result.then(schedule,fail);
+     schedule()
    }catch{fail()}
  }
  function artwork(){
@@ -6490,65 +6729,90 @@ const panoramic=(()=>{
    $('lvArt').style.backgroundImage='url("data:image/webp;base64,'+wideHero[selected]+'")';
  }
  function side(){
-   if(!armed)return;
+   if(!armed||!on)return;
    root.dataset.lvSide='left';
-   const avail=width-safe.left-safe.right;
-   const edge=safe.left+Math.max(18,height*.071);
-   const span=Math.min(height*.903,avail*.333);
-   const set=(k,v)=>root.style.setProperty('--lv-'+k,Math.round(v)+'px');
-   set('pad',edge+height*.117);set('dash',edge+span-height*.092);set('h',height);
-   set('zone',Math.min(height*1.358,avail*(wide?.435:.465)));
-   set('dock',Math.min(567,(avail*.403)/scale));
-   root.style.setProperty('--lv-scale',scale.toFixed(4));
+   const style=getComputedStyle($('lvInsets'));
+   for(const edge of ['left','right','top','bottom'])safe[edge]=parseFloat(style.getPropertyValue('padding-'+edge))||0;
+   fitW=Math.max(1,width-safe.left-safe.right);
+   fitH=Math.max(1,height-safe.top-safe.bottom);
+   // One 720-high reference plane for either display density. Leave headroom
+   // on split windows and align the entire interaction area with the left seat.
+   const base=Math.min(fitH/720,fitW/(wide?1800:1260));
+   ui=[.89,1,1.12][opts.lvUI]||1;
+   panelUI=wide?ui:Math.min(1.04,ui);
+   scale=base*panelUI;
+   const edge=safe.left+fitH*.064,span=Math.min(fitH*.824,fitW*.326);
+   const set=(k,v)=>root.style.setProperty('--lv-'+k,+v.toFixed(4)+'px');
+   set('w',width);set('h',height);set('vh',fitH/100);set('vw',fitW/100);
+   set('fit-h',fitH);set('fit-w',fitW);
+   set('pad',edge+fitH*.11*ui);set('dash',edge+span-fitH*.085*ui);
+   const zone=Math.min(fitH*1.51,fitW*(wide?.444:.466));
+   set('zone',zone);
+   root.style.setProperty('--lv-card-scale',Math.min(scale,zone/916).toFixed(6));
+   set('dock',Math.min(550,(fitW*.412)/scale));
+   root.style.setProperty('--lv-scale',scale.toFixed(6));
+   root.style.setProperty('--lv-ui',ui);
+   root.style.setProperty('--lv-base',base.toFixed(6));
+   root.dataset.lvSize=['compact','regular','large'][opts.lvUI]||'regular'
  }
  function measure(){
-   const w=innerWidth,h=innerHeight;
-   const viewport=window.visualViewport;
-   const fits=viewport&&Math.abs(viewport.scale-1)<.01&&page!=='profiles'&&(forced||w/h>=2.46);
-   width=Math.max(1,Math.round(fits?Math.min(w,viewport.width):w));
-   height=Math.max(1,Math.round(fits?Math.min(h,viewport.height):h));
-   ratio=width/height;
-   // Do not turn a landscape phone with a notch into a 29-inch dashboard.
-   const automatic=ratio>=2.48&&width>=1160&&height>=438;
-   on=!off&&(forced||automatic)&&ratio>=1.23&&height>=340&&width>=612;
-   wide=on&&ratio>=2.44&&height>=390&&width>=1040;
+   listen();
+   const m=viewport();
+   [width,height,on]=m;
+   ratio=width/height;wide=on&&ratio>=2.44&&width>=920;
    root.classList.toggle('lvDisplay',on);
    root.classList.toggle('lvWide',on);
    root.classList.toggle('lvSplit',on&&!wide);
    if(on)bind();
    if(forced&&on&&!touch){touch=true;emulatedTouch=true}
    else if((!forced||!on)&&emulatedTouch){emulatedTouch=false;touch=matchMedia('(any-pointer:coarse)').matches||navigator.maxTouchPoints>0}
-   scale=clamp(Math.min(height/756,width/1534),.488,2.7);
-   const id=[width,height,opts.quality,wide,on].join('|');
+   previous=signature(m);
+   const id=[width,height,getDpr(),opts.quality,opts.lvQuality,wide,on].join('|');
    if(id!==last){step=0;last=id;lock=performance.now()+2200;good=samples=frameSum=0}
  }
  function configure(){
-   if(on){side(reach);artwork()}
-   if(!on){delete root.dataset.lvSide;return}
-   root.style.setProperty('--lv-hud',height+'px');
+   const fs=$('full');
+   fs.hidden=!supported();fs.title=nativeFull()?'退出全屏':'全屏';
+   fs.setAttribute('aria-label',fs.title);fs.setAttribute('aria-pressed',String(nativeFull()));
+   if(on){side();artwork()}
+   else{delete root.dataset.lvSide;delete root.dataset.lvSize}
+ }
+ function limits(gl){
+   const max=gl.getParameter(gl.MAX_RENDERBUFFER_SIZE),v=gl.getParameter(gl.MAX_VIEWPORT_DIMS);
+   limitX=Math.min(6144,max,v[0]);limitY=Math.min(4096,max,v[1]);
+   if(on)allocate()
  }
  function allocate(){
    const area=width*height;
-   dpr=Math.max(.2,Math.min(window.devicePixelRatio||1,2.25,Math.sqrt(9350000/area),6144/width));
-   // UI has its own pixel budget. Adaptive graphics never shrink text or hit areas.
-   worldMax=opts.quality?Math.min(dpr,Math.sqrt(3200000/area),3584/width,1560/height):Math.min(1,Math.sqrt(1480000/area),2384/width,1180/height);
-   setBuffer();
-   return true
+   // Render labels at the reported screen density, independently of 3D load.
+   dpr=Math.min(getDpr(),Math.sqrt(10616832/area),6144/width,4096/height);
+   const cap=opts.lvQuality===0?2150000:10616832;
+   worldMax=Math.min(dpr,Math.sqrt(cap/area),limitX/width,limitY/height);
+   setBuffer()
  }
  function setBuffer(){
-   const s=worldMax*[1,.866,.74,.625][step];
-   const w=Math.max(2,Math.round(width*s*.5)*2),h=Math.max(2,Math.round(height*s*.5)*2);
+   const floor=Math.min(worldMax,Math.sqrt(2050000/(width*height)));
+   const s=Math.max(floor,worldMax*levels[step]);
+   const w=Math.max(2,Math.round(width*s)),h=Math.max(2,Math.round(height*s));
+   // Shrink first to avoid a large transient allocation when rotating.
+   if(world.height>h)world.height=h;
    if(world.width!==w)world.width=w;
    if(world.height!==h)world.height=h;
    if(bay){bay.regen=true;bay.dirty=true}
  }
  function tune(now,dt){
-   if(!on||!opts.quality||page!=='run'||now<lock||document.hidden||dt<.001)return;
+   // A few Android WebViews change DPR without a resize or a media query
+   // event. Check the cheap viewport signature occasionally, never the GPU.
+   if(now>=reviewAt&&!document.hidden){
+     reviewAt=now+420;
+     if(signature(viewport())!==previous)schedule()
+   }
+   if(!on||opts.lvQuality!==1||page!=='run'||now<lock||document.hidden||dt<.001)return;
    frameSum+=dt;samples++;
-   if(frameSum<2.2)return;
+   if(frameSum<2.4)return;
    const fps=samples/frameSum;
-   good=fps>53?good+1:0;
-   const next=fps<32?Math.min(3,step+1):good>=3?Math.max(0,step-1):step;
+   good=fps>52?good+1:0;
+   const next=fps<31&&world.width*world.height>2055000?Math.min(levels.length-1,step+1):good>=3?Math.max(0,step-1):step;
    if(step!==next){step=next;setBuffer();lock=now+5400;good=0}
    frameSum=0;samples=0
  }
@@ -6556,14 +6820,44 @@ const panoramic=(()=>{
    if(!on||!step)return;
    step=0;lock=performance.now()+1500;good=samples=frameSum=0;setBuffer()
  }
+ function preferences(){
+   const toggle=(k,label)=>'<button data-cmd="opt" data-val="'+k+'" class="lvToggle" aria-pressed="'+!!opts[k]+'">'+label+'<b>'+(opts[k]?'开':'关')+'</b></button>';
+   const buttons=(key,label,items)=>'<div class="lvSteps" role="group" aria-label="'+label+'"><b>'+label+'</b>'+
+     items.map((t,i)=>'<button type="button" data-cmd="'+key+'" data-val="'+i+'" aria-pressed="'+(opts[key]===i)+'">'+t+'</button>').join('')+'</div>';
+   const res=(x,y)=>x+' × '+y;
+   const screen=res(Math.round(width*getDpr()),Math.round(height*getDpr()));
+   const frame=res(world.width,world.height);
+   const extra=clears.flood&&!g;
+   const note=opts.lvQuality===0?'降低 3D 渲染负载，文字保持清晰':opts.lvQuality===1?'按运行帧率调节 3D 清晰度，视野保持不变':'固定最高可用分辨率，卡顿时请选自适应';
+   return '<header class="lvSettingsHead"><h2>系统设置</h2>'+
+     (supported()?'<button class="alt" data-cmd="full">'+icon('full')+(nativeFull()?'退出全屏':'全屏')+'</button>':'')+
+     '<button class="sq" data-cmd="back" aria-label="关闭">'+icon('close')+'</button></header>'+
+     '<div class="lvColumns"><section class="lvVideo"><div class="lvReadout"><span>屏幕 <b>'+screen+'</b></span><span>3D 渲染 <b>'+frame+'</b></span></div>'+
+     buttons('lvQuality','渲染精度',['流畅','自适应','原生'])+
+     buttons('lvView','战斗视野',['标准','开阔','超广'])+
+     buttons('lvUI','界面大小',['紧凑','标准','放大'])+
+     '<p>'+note+'</p>'+option()+
+     '<button data-cmd="padGuide" class="option prefs"><span>手柄操作与图示</span><b>'+pads.modeName()+'　›</b></button></section>'+
+     '<section class="lvAudio"><div class="lvToggles">'+toggle('sound','总声音')+toggle('music','背景音乐')+'</div>'+mixControls()+songControls()+
+     '<div class="lvToggles">'+toggle('blood','血迹与断肢')+toggle('nums','伤害数字')+toggle('shake','镜头震动')+'</div>'+
+     '</section></div><footer class="lvSettingsEnd"><button data-cmd="lvReset" class="alt">重置显示</button>'+
+     (extra?partyButton():'')+'<button id="cancel" data-cmd="back" class="major">完成</button></footer>'
+ }
+ function change(k,n){
+   if(!wide||page!=='settings')return;
+   if(k==='lvReset')opts.lvQuality=opts.lvView=opts.lvUI=1;
+   else if(['lvQuality','lvView','lvUI'].includes(k)&&[0,1,2].includes(n))opts[k]=n;
+   else return;
+   resize();save();settings()
+ }
  function pauseRow(){return ''}
  function hudWide(c,text,box,bar,cam){
    if(!on)return false;
-   const u=height/760,w=width/u;
+   const u=wide?fitH/720*ui:height/760,w=width/u,H=wide?fitH/u:760,topPad=wide?safe.top:0;
    const x=32+safe.left/u,rx=w-32-safe.right/u,mid=w/2;
    const left=root.dataset.lvSide==='left';
    const isTouch=touch&&!pads.active;
-   c.save();c.scale(u,u);
+   c.save();c.translate(0,topPad);c.scale(u,u);
    c.shadowBlur=0;c.shadowOffsetY=0;
    const mint='#92f1db',blue='#8adfff',warm='#ffbd74',ivory='#f5f7fa',dim='#c6d0df',ink='#08101be3';
    const card=(x,y,w,h,c2='#08111bce',r=10)=>{
@@ -6577,29 +6871,41 @@ const panoramic=(()=>{
    const a=x+(left?83:0),b=rx-(left?0:83);
    const narrow=ratio<1.57;
    c.save();if(narrow){c.translate(a,0);c.scale(clamp((mid-86-a)/346,.73,1),1);c.translate(-a,0)}
-   text(fleet().short,a,48,26,ivory);text('Lv. '+g.level,a+186,48,20,mint);
+   text(fleet().short,a,48,26,ivory);text('Lv. '+g.level,a+148,48,20,mint);
    text('耐久 '+g.hp+' / '+g.maxHp,a+346,48,17,ivory,'right');
    bar(a,63,346,8,g.hp/g.maxHp,g.hp<g.maxHp*.3?'#ff6039':mint);
    text(traits[g.driver]+'   '+traitValue(),a,97,17,ivory);
    text('经验 '+Math.floor(g.xp)+' / '+g.need,a+346,97,16,blue,'right');
-   c.restore();text(fmt(g.t),mid,52,narrow?35:42,ivory,'center',750);
-   text('生存至 15:00',mid,78,17,dim,'center');
+   c.restore();if(wide){
+     text(fmt(g.t),mid-48,49,39,ivory,'center',800);
+     text('/ 15:00',mid+64,47,21,dim,'center')
+   }else{
+     text(fmt(g.t),mid,52,narrow?35:42,ivory,'center',750);
+     text('生存至 15:00',mid,78,17,dim,'center')
+   }
    c.save();if(narrow){c.translate(b,0);c.scale(.86,1);c.translate(-b,0)}
    text(difficulty(g.flood)+'模式',b-265,47,22,g.flood?warm:blue);
    text('击破   '+g.kill,b,47,22,ivory,'right');
    text('首领   '+g.bosskills+' / 5',b,81,17,ivory,'right');
    text((g.stage<5?'下波   ':'终点   ')+fmt(Math.max(0,(g.stage<5?TIMES[g.stage]:900)-g.t)),b-265,81,17,warm);
    c.restore();const boss=g.mon.find(m=>m.b&&m.hp>0);
-   if(boss){card(mid-195,93,390,49,ink);text(E[boss.k][0],mid-177,121,19,ivory);text(Math.ceil(100*boss.hp/boss.max)+'%',mid+177,121,19,warm,'right');bar(mid-194,136,388,5,boss.hp/boss.max,'#ff693d')}
+   if(boss){
+     const y=wide?62:93;
+     card(mid-195,y,390,47,ink);text(E[boss.k][0],mid-177,y+28,19,ivory);text(Math.ceil(100*boss.hp/boss.max)+'%',mid+177,y+28,19,warm,'right');bar(mid-194,y+42,388,5,boss.hp/boss.max,'#ff693d')
+   }
    const alert=g.notices[0];
    if(alert&&alert.ttl>0){
-     const y=boss?160:103;
-     c.globalAlpha=clamp(alert.ttl*2,0,1);card(mid-285,y,570,67,'#050c18cd');text(alert.a,mid,y+28,22,'#'+alert.c,'center',800);
-     text(alert.b,mid,y+52,17,ivory,'center');c.globalAlpha=1
+     // At 32:9 the alert fits next to the clock, keeping the approach lane clear.
+     const aside=wide&&rx-mid>980,ax=aside?mid+419:mid;
+     const y=aside?20:wide?(boss?117:62):boss?160:103;
+     c.globalAlpha=clamp(alert.ttl*2,0,1);
+     card(ax-285,y,570,67,'#050c18cd');
+     text(alert.a,ax,y+28,22,'#'+alert.c,'center',800);
+     text(alert.b,ax,y+52,17,ivory,'center');c.globalAlpha=1
    }
    if(wide){
    const right=rx-373, count=g.ammo.filter(Boolean).length;
-   const Y=244-Math.min(count-1,4)*19;
+   const Y=H-96-42*count-(isTouch||pads.visible()?15:100);
    card(right,Y,373,82+42*count,'#060f1bc9');text('武器进化',right+17,Y+32,19,ivory);
    text('武器 '+weaponMax+' 级 + 配对被动',right+353,Y+32,16,dim,'right');rule(right+17,Y+50,339);
    let n=0;
@@ -6615,28 +6921,28 @@ const panoramic=(()=>{
      }
    });
    }
-   const rackY=left&&isTouch?471:725;
-   c.save();c.translate(x,rackY);const rackScale=wide?1.26:Math.min(1.06,ratio*.625);c.scale(rackScale,rackScale);drawRack(c,0,0,46,false);c.restore();
+   const rackY=wide?H-(left&&isTouch?H*.057+179:29):left&&isTouch?471:725;
+   c.save();c.translate(x,rackY);const rackScale=wide?1.18:Math.min(1.06,ratio*.625);c.scale(rackScale,rackScale);drawRack(c,0,0,46,false);c.restore();
    const ready=g.cd<=0,progress=clamp(1-g.cd/g.dashCD,0,1);
    if(!isTouch&&!pads.visible()){
-     card(rx-253,655,253,70);text('冲刺',rx-231,686,22,ivory);
-     text(ready?(pads.visible()?'就绪':'SPACE'):g.cd.toFixed(1)+' s',rx-20,686,18,ready?warm:dim,'right');bar(rx-231,702,211,6,progress,warm)
+     card(rx-253,H-105,253,70);text('冲刺',rx-231,H-74,22,ivory);
+     text(ready?(pads.visible()?'就绪':'SPACE'):g.cd.toFixed(1)+' s',rx-20,H-74,18,ready?warm:dim,'right');bar(rx-231,H-58,211,6,progress,warm)
    }else if(isTouch){
      jet.classList.toggle('cool',!ready);jet.style.setProperty('--cd',360*progress+'deg');
      const label=ready?'冲刺':(Math.ceil(g.cd*10)/10).toFixed(1)+' s';
      if($('dashLabel').textContent!==label)$('dashLabel').textContent=label
    }
    if(g.t<6&&ratio>1.6) {
-     const prompt=mid+(isTouch&&ratio<2.79?(wide?141:165):0);
-     card(prompt-206,669,412,48,'#071019bd');
-     text(isTouch?'拖动摇杆走位   /   点冲刺撞开怪群':pads.visible()?'左摇杆驾驶   /   右扳机冲刺':'WASD 驾驶   /   空格冲刺',prompt,700,18,ivory,'center')
+     const prompt=wide&&w>2090?mid+381:mid+(isTouch&&ratio<2.79?(wide?141:165):0);
+     card(prompt-206,H-91,412,48,'#071019bd');
+     text(isTouch?'拖动摇杆走位   /   点冲刺撞开怪群':pads.visible()?'左摇杆驾驶   /   右扳机冲刺':'WASD 驾驶   /   空格冲刺',prompt,H-60,18,ivory,'center')
    }
-   const hpx=mid+(g.x-cam.x)*cam.unit/u,hpy=760*.524+((g.z-cam.z)*.804+2.39)*cam.unit/u+14;
+   const hpx=mid+(g.x-cam.x)*cam.unit/u,hpy=(height*.524-topPad)/u+((g.z-cam.z)*.804+2.39)*cam.unit/u+14;
    bar(hpx-34,hpy,68,5,g.hp/g.maxHp,g.hp<35?'#ff623a':mint);bar(hpx-34,hpy+7,68,3,progress,warm);
    c.restore();c.shadowBlur=0;c.shadowOffsetY=0;
    return true
  }
- return {option,cycle,restoreDetail,measure,configure,allocate,artwork,full,tune,hudWide,pauseRow,side,info,get enabled(){return on},get wide(){return wide},get forced(){return forced},get reach(){return reach},get quality(){return step}};
+ return {option,cycle,limits,preferences,change,restoreDetail,measure,configure,allocate,artwork,full,tune,hudWide,pauseRow,side,info,get enabled(){return on},get wide(){return wide},get forced(){return forced},get reach(){return reach},get quality(){return on?(opts.lvQuality===0?3:step):0},get ui(){return on?Math.min(fitH/720,fitW/1260)*ui:1}};
 })();
 
 // Only same-origin game audio. Request the FX bank on a gesture and stream one recording at a time.
@@ -8037,7 +8343,10 @@ function resize(){
  }
  for(let c of [hud,$('embers')]){
    const scale=panoramic.enabled&&c!==hud?min(dpr,1640/width):dpr;
-   c.width=Math.round(width*scale);c.height=Math.round(height*scale);
+   const w=Math.max(1,Math.round(width*scale)),h=Math.max(1,Math.round(height*scale));
+   if(c.height>h)c.height=h;
+   if(c.width!==w)c.width=w;
+   if(c.height!==h)c.height=h;
    c.getContext('2d').setTransform(c.width/width,0,0,c.height/height,0,0)
  }
  if(g&&g.mode!=='run')lastCam=null;
@@ -8071,7 +8380,7 @@ screenChange=function(){
  if(page==='evolving'){lastTime=performance.now();return}
  if(page==='upgrade'){skillsPanel();return}
  if(page==='paused'){
- panel(head('暂停驾驶',fleet().title+'   /   '+(difficulty(g.flood)+'模式')+'   /   '+titles[g.stage],'resume')+statsHTML()+traitBadge()+buildHTML()+panoramic.pauseRow()+'<p class="fine">车身耐久 '+g.hp+' / '+g.maxHp+'　攻击 '+Math.round(g.atk*100)+'%　减伤 '+Math.round(g.def*100)+'%　暴击 '+Math.round(g.crit*100)+'%</p><p class="fine">'+(pads.visible()?'左摇杆驾驶，'+pads.glyph('accept')+' 或 '+pads.glyph('rt')+' 冲刺。':touch?'拖动摇杆驾驶，点冲刺键撞开怪群。':'WASD / 方向键驾驶，空格冲刺。')+'自动攻击，拾取蓝色晶体升级。冲刺会撞伤沿途怪物。装配「冲刺吸血」可延长冲刺并恢复耐久。</p><button class="major" style="width:100%" data-cmd="resume">继续突围 '+icon('next')+'</button><div class="menuRow"><button class="alt" data-cmd="codex">战术图鉴</button><button class="alt" data-cmd="settings">设置</button><button class="alt" data-cmd="quit">结束本局</button></div>','small');return
+ panel(head('暂停驾驶',fleet().title+'   /   '+(difficulty(g.flood)+'模式')+'   /   '+titles[g.stage],'resume')+statsHTML()+traitBadge()+buildHTML()+panoramic.pauseRow()+'<p class="fine">车身耐久 '+g.hp+' / '+g.maxHp+'　攻击 '+Math.round(g.atk*100)+'%　减伤 '+Math.round(g.def*100)+'%　暴击 '+Math.round(g.crit*100)+'%</p><p class="fine">'+(pads.visible()?'左摇杆驾驶，'+pads.glyph('accept')+' 或 '+pads.glyph('rt')+' 冲刺。':touch?'拖动摇杆驾驶，点冲刺键撞开怪群。':'WASD / 方向键驾驶，空格冲刺。')+'自动攻击，拾取蓝色晶体升级。冲刺会撞伤沿途怪物。装配「冲刺吸血」可延长冲刺并恢复耐久。</p><button class="major" style="width:100%" data-cmd="resume">继续突围 '+icon('next')+'</button><div class="menuRow"><button class="alt" data-cmd="codex">战术图鉴</button><button class="alt" data-cmd="settings">设置</button><button class="alt" data-cmd="quit">结束本局</button></div>','small lvPause');return
  }
  const won=page==='won',record=g.t>best.time;
  if(!g.settled){
@@ -8086,7 +8395,8 @@ screenChange=function(){
 };
 function partyButton(){return '<button type="button" class="partyReplay" data-cmd="replayParty">'+icon('trophy')+' 重播彩蛋 · 狂潮之夜</button>'}
 function settings(){
- page='settings';panel(head('系统设置','OPTIONS')+panoramic.option()+'<button class="option prefs" data-cmd="padGuide"><span>手柄操作与图示</span><b>'+pads.modeName()+'　›</b></button>'+'<div class="roadMix">'+[['sound','总开关'],['music','背景音乐']].map(([k,n])=>'<button class="option" data-cmd="opt" data-val="'+k+'"><span>'+n+'</span><b>‹ '+(opts[k]?'开启':'关闭')+' ›</b></button>').join('')+'</div>'+mixControls()+'<div class="roadOptions">'+[['blood','怪物血迹与断肢'],['nums','伤害数字'],['shake','镜头震动'],['quality','画面精度']].map(([key,n])=>'<button class="option" data-cmd="opt" data-val="'+key+'"><span>'+n+'</span><b>‹　'+(key==='quality'?(opts.quality?'高清':'流畅'):(opts[key]?'开启':'关闭'))+'　›</b></button>').join('')+'</div>'+(clears.flood&&!g?partyButton():'')+songControls()+'<p class="fine">所有怪物从视野外入场。狂潮每 '+floodInterval+' 秒增援，规模随时间上升，生命值翻倍。普通通关解锁 L9，狂潮通关解锁 MEGA。</p><p class="fine">L9 全景与分屏均为左侧操控。请仅在安全驻车时游玩。</p><button id="cancel" data-cmd="back" class="major">完成</button>','small')
+ page='settings';if(panoramic.wide){panel(panoramic.preferences(),'lvPrefs');return}
+ panel(head('系统设置','OPTIONS')+panoramic.option()+'<button class="option prefs" data-cmd="padGuide"><span>手柄操作与图示</span><b>'+pads.modeName()+'　›</b></button>'+'<div class="roadMix">'+[['sound','总开关'],['music','背景音乐']].map(([k,n])=>'<button class="option" data-cmd="opt" data-val="'+k+'"><span>'+n+'</span><b>‹ '+(opts[k]?'开启':'关闭')+' ›</b></button>').join('')+'</div>'+mixControls()+'<div class="roadOptions">'+[['blood','怪物血迹与断肢'],['nums','伤害数字'],['shake','镜头震动'],['quality','画面精度']].map(([key,n])=>'<button class="option" data-cmd="opt" data-val="'+key+'"><span>'+n+'</span><b>‹　'+(key==='quality'?(opts.quality?'高清':'流畅'):(opts[key]?'开启':'关闭'))+'　›</b></button>').join('')+'</div>'+(clears.flood&&!g?partyButton():'')+songControls()+'<p class="fine">所有怪物从视野外入场。狂潮每 '+floodInterval+' 秒增援，规模随时间上升，生命值翻倍。普通通关解锁 L9，狂潮通关解锁 MEGA。</p><p class="fine">L9 全景与分屏均为左侧操控。请仅在安全驻车时游玩。</p><button id="cancel" data-cmd="back" class="major">完成</button>','small')
 }
 function codex(){
  page='codex';
@@ -8139,6 +8449,7 @@ function cmd(c,val){
  case 'resume':resume();break;
  case 'pick':choose(n);break;
  case 'reroll':if(g.rerolls>0&&g.mode==='upgrade'){g.rerolls--;choices();skillsPanel()}break;
+ case 'lvQuality':case 'lvView':case 'lvUI':case 'lvReset':panoramic.change(c,n);break;
  case 'lvMode':panoramic.cycle();settings();return;
  case 'full':panoramic.full();break;
  case 'mixLevel':case 'mixLess':cycleVolume(val,c==='mixLess'?-1:1);break;
@@ -8189,7 +8500,7 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{keys[e.code]=0});
 addEventListener('blur',()=>{clearKeys();pause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
-addEventListener('resize',resize);
+
 
 let previewRest=0;
 const drive=$('drive'),pad=$('pad'),knob=$('knob'),jet=$('touch');
@@ -8200,7 +8511,7 @@ function syncControls(){
  if(touch){
  const sty=getComputedStyle(overlay);
  for(const edge of ['top','bottom','left','right'])safe[edge]=parseFloat(sty.getPropertyValue('padding-'+edge))||0;
- if(!document.documentElement.requestFullscreen)$('full').hidden=true;
+
  }
 }
 function releaseDrive(ev){
@@ -8272,7 +8583,7 @@ function inspectMEGA(){
  panel('<div class="row"><div class="tag">LI AUTO　 /　 '+cars[guideCar].title+'</div><button class="sq" aria-label="收起" data-cmd="shrink">'+icon('close')+'</button></div><div class="info"><canvas id="model" aria-label="拖动旋转车身"></canvas></div><div class="row"><span class="fine">左右拖动旋转车身</span><div class="actions"><button class="alt" data-cmd="view" data-val="2.52">车尾</button><button class="alt" data-cmd="view" data-val="1.57">侧面</button><button class="alt" data-cmd="view" data-val="0.68">车头</button></div></div>','showroom');
  modelInput()
 }
-if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(innerHeight!==height||innerWidth!==width)resize()});
+
 function inputPoll(){
  const stickAxes=pads.driveInput();input.analog=!!stickAxes;
  if(stickAxes){[input.x,input.z]=stickAxes;return}
@@ -8324,7 +8635,7 @@ function drawPhoneHUD(c,text,box,bar){
 
 const hudIcons=W.map(w=>new Path2D(icons[w[6]])),passiveIcons=P.map(p=>new Path2D(icons[p[2]]));
 function drawHUD(cam){
- const c=ctx,u=cam.unit,cx=width*.5,cy=height*.524;
+ const c=ctx,u=cam.unit,cx=width*.5,cy=height*.524,hudScale=panoramic.wide?panoramic.ui:1;
  c.clearRect(0,0,width,height);
  const text=(s,x,y,size,col='#fff',align='left',weight=700)=>{
  c.font=weight+' '+size+'px Bahnschrift, "Microsoft YaHei",sans-serif';c.textAlign=align;c.fillStyle=col;c.fillText(s,x,y)
@@ -8336,14 +8647,14 @@ function drawHUD(cam){
    // Retain enemy telegraphs through overlapping light and geometry.
    c.save();c.lineCap='round';
    const ring=(edge,center,w=2)=>{
-     c.lineWidth=w+2.5;c.strokeStyle=edge;c.stroke();
-     c.lineWidth=w;c.strokeStyle=center;c.stroke()
+     c.lineWidth=(w+2.5)*hudScale;c.strokeStyle=edge;c.stroke();
+     c.lineWidth=w*hudScale;c.strokeStyle=center;c.stroke()
    };
    for(const b of g.haz)if(b.kind==='blast'){
      const [x,y]=pos(b.x,b.z),r=b.r*u;
      c.beginPath();c.ellipse(x,y,r,r*.804,0,0,T);
      ring('#350817d6','#ff3b36',2.5);
-     c.setLineDash([7,9]);c.lineWidth=1.3;c.strokeStyle=b.ttl<.38?'#fff':'#ffbf96';c.stroke();c.setLineDash([])
+     c.setLineDash([7*hudScale,9*hudScale]);c.lineWidth=1.3*hudScale;c.strokeStyle=b.ttl<.38?'#fff':'#ffbf96';c.stroke();c.setLineDash([])
    }
    for(const m of g.mon)if(m.lock>0){
      c.beginPath();c.moveTo(...pos(m.x,m.z));c.lineTo(...pos(m.x+sin(m.dir)*m.len,m.z+cos(m.dir)*m.len));
@@ -8359,16 +8670,16 @@ function drawHUD(cam){
  if(g.blink>0||g.hp<30){
  let edge=c.createRadialGradient(cx,cy,height*.22,cx,cy,width*.68);edge.addColorStop(0,'rgba(224,20,4,0)');edge.addColorStop(1,'rgba(224,20,4,'+max(g.blink*2.4,.29)+')');c.fillStyle=edge;c.fillRect(0,0,width,height)
  }
- for(let b of g.nums){let [x,y]=pos(b.x,b.z,1.7);c.globalAlpha=clamp(b.ttl*3,0,1);text(b.txt,x,y-41*(.72-b.ttl),b.sz,'#'+b.c,'center',800)}
+ for(let b of g.nums){let [x,y]=pos(b.x,b.z,1.7);c.globalAlpha=clamp(b.ttl*3,0,1);text(b.txt,x,y-41*hudScale*(.72-b.ttl),b.sz*hudScale,'#'+b.c,'center',800)}
  c.globalAlpha=1;
  for(let m of g.mon)if(m.b||m.hit>0&&m.hp>0&&m.k>3){
- let [x,y]=pos(m.x,m.z,m.r*3.5);let w=m.b?78:31;
- bar(x-w/2,y-7,w,m.b?6:3,m.hp/m.max,'#ff5d3b');
- if(m.b&&(x<25||x>width-25||y<90||y>height-65)){
- let a=Math.atan2(y-cy,x-cx),r=min((cx-35)/abs(cos(a)),(cy-101)/abs(sin(a)));
- c.save();c.translate(cx+r*cos(a),cy+r*sin(a));c.rotate(a);c.fillStyle='#ff4e38';c.beginPath();c.moveTo(11,0);c.lineTo(-8,8);c.lineTo(-8,-8);c.fill();c.restore()
+ let [x,y]=pos(m.x,m.z,m.r*3.5);let w=(m.b?78:31)*hudScale;
+ bar(x-w/2,y-7*hudScale,w,(m.b?6:3)*hudScale,m.hp/m.max,'#ff5d3b');
+ if(m.b&&(x<25*hudScale||x>width-25*hudScale||y<90*hudScale||y>height-65*hudScale)){
+ let a=Math.atan2(y-cy,x-cx),r=min((cx-35*hudScale)/abs(cos(a)),(cy-101*hudScale)/abs(sin(a)));
+ c.save();c.translate(cx+r*cos(a),cy+r*sin(a));c.scale(hudScale,hudScale);c.rotate(a);c.fillStyle='#ff4e38';c.beginPath();c.moveTo(11,0);c.lineTo(-8,8);c.lineTo(-8,-8);c.fill();c.restore()
  }}
- drawImpactLabel(c,cx,cy+u*2.6+(touch?30:41));
+ c.save();c.scale(hudScale,hudScale);drawImpactLabel(c,cx/hudScale,(cy+u*2.6)/hudScale+(touch?30:41));c.restore();
  if(panoramic.hudWide(c,text,box,bar,cam))return;
  if(touch){drawPhoneHUD(c,text,box,bar);return}
  let narrow=width<720,S=clamp(min(width/1180,height/730),.76,1.28),w=narrow?158:246;
@@ -8437,9 +8748,13 @@ function loop(now){
  if(page==='codex'&&bookPage>=2&&engine&&now-previewLast>30){
  let cv=$('model');if(cv){
  if(mouse===null&&now>previewRest)previewAngle+=(bookPage===4?.009:.015);
- let c=cv.getContext('2d'),a=cv.clientWidth/cv.clientHeight,w=min(width,a*height),h=w/a;
+ const rect=cv.getBoundingClientRect();
+ const dw=panoramic.enabled?rect.width:cv.clientWidth,dh=panoramic.enabled?rect.height:cv.clientHeight;
+ let c=cv.getContext('2d'),a=dw/Math.max(1,dh),w=min(width,a*height),h=w/Math.max(.001,a);
  engine.preview(bookPage===4?-1:bookIndex+(bookPage===3?10:0),previewAngle,w,h,width,height);
- cv.width=round2(cv.clientWidth*dpr);cv.height=round2(cv.clientHeight*dpr);
+ const outW=round2(dw*dpr),outH=round2(dh*dpr);
+ if(cv.width!==outW)cv.width=outW;
+ if(cv.height!==outH)cv.height=outH;
  c.drawImage(world,(width-w)*world.width/width/2,(height-h)*world.height/height/2,w*world.width/width,h*world.height/height,0,0,cv.width,cv.height);
  previewLast=now
  }}
