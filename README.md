@@ -16,6 +16,14 @@
 
 两种模式都可以直接挑战。狂潮模式的怪物有双倍生命值，刷新间隔缩短一半。怪物从画面外涌入，数量随生存时间逐渐增加。
 
+### 狂潮之夜 · 通关彩蛋
+
+狂潮模式生存满 **15 分钟**，胜场和解锁奖励会先写入当前存档，然后播放约 28 秒的合舞。三辆车、10 种异种、5 位首领和 Q 版李想将同台登场。
+
+- **重播**　已通关狂潮的玩家可以在结算页或主菜单的「系统设置」里选择「重播彩蛋 · 狂潮之夜」。以前的狂潮通关记录也有效。重播不会重复结算。
+- **跳过**　点「跳过彩蛋」，或按空格、回车、Esc。PS5 手柄可按 × 或 ○，Xbox 手柄可按 A 或 B。
+- **音量**　《理想进行曲》片段使用音乐音量。喊声和撞屏声使用音效音量。
+
 ### 5 级武器进化
 
 武器升至 **5 级** 并获得对应被动即可进化。先拿被动也有效。升级时留意卡片上的配方和「立即进化」提示。12 种武器进化后会改变攻击形态，进入图鉴可预览基础形态和进化形态。
@@ -56,6 +64,8 @@ L9 Livis 全景屏将菜单和主要操作放在左侧。在设置的「显示�
 
 ### 音乐与音效
 
-在设置里可以独立调节音乐和音效的音量，试听或切换曲目。游戏按需加载音乐。
+在设置里可以独立调节音乐和音效的音量，试听或切换曲目。战斗音乐按需加载。
 
-配乐选自 Loyalty Freak Music 的 [HYPER METAL !](https://loyaltyfreakmusic.com/music/hyper-metal/)，采用 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。收录 MEGA METAL、EXTRA METAL、GIGA METAL、MAXI METAL、ULTRA METAL，游戏版调整了音量。
+战斗配乐选自 Loyalty Freak Music 的 [HYPER METAL !](https://loyaltyfreakmusic.com/music/hyper-metal/)，采用 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。收录 MEGA METAL、EXTRA METAL、GIGA METAL、MAXI METAL、ULTRA METAL，游戏版调整了音量。
+
+通关彩蛋使用《理想进行曲》录屏节选及[易车视频](https://www.douyin.com/video/7531029332328729907)中的“听我讲完！”原声。上述 CC0 说明仅适用于五首战斗配乐。
