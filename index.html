@@ -9244,9 +9244,14 @@ let pending=null;
  if(engine){fn();return}
  if(pending){pending.then(ok=>{if(ok)fn()});return}
  $('loading').hidden=false;$('loading').textContent='正在装载车库与异种模型 …';
- pending=new Promise(r=>setTimeout(r,32)).then(openDepot).then(()=>{
- engine=initGL(world);$('loading').hidden=true;return true;
- }).catch(e=>{mixBus.settle();console.error(e);$('loading').innerHTML='<div style="max-width:75vw"><span></span><br><br><button class="alt" data-cmd="reset">返回</button></div>';$('loading').querySelector('span').textContent='启动失败　'+String(e.message).slice(0,320);depot.promise=null;return false}).finally(()=>pending=null);
+ pending=new Promise(r=>setTimeout(r,32)).then(openDepot).then(async()=>{
+ const renderer=initGL(world);
+  if(window.N5Display.waitScene){
+   $('loading').textContent='本屏已就绪，等待另一屏…';
+   if(!await window.N5Display.waitScene(1))return false;
+  }
+  engine=renderer;$('loading').hidden=true;return true;
+ }).catch(e=>{window.N5Display.sceneError?.();mixBus.settle();console.error(e);$('loading').innerHTML='<div style="max-width:75vw"><span></span><br><br><button class="alt" data-cmd="reset">返回</button></div>';$('loading').querySelector('span').textContent='启动失败　'+String(e.message).slice(0,320);depot.promise=null;return false}).finally(()=>pending=null);
  pending.then(ok=>{if(ok)fn()})
 }
 function pause(){if(g?.mode==='evolving'){ascension.finish(true);return}if(g?.mode==='run'){g.mode='paused';screenChange()}}
