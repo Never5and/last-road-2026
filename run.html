@@ -66,7 +66,7 @@
   if(key!=='shelf')u.searchParams.set('game',key==='duet'||key==='steady'?'music':key);
   if(get(id))u.searchParams.set('vehicle',id);
   if(right)u.searchParams.set('seat','right');
-  if(['auto','8155','full'].includes(perf))u.searchParams.set('perf',perf);
+  if(['auto','8155','balanced','fine','full'].includes(perf))u.searchParams.set('perf',perf);
   return u;
  }
  window.N5Cars=Object.freeze({rows:Object.freeze(rows),get,other,remember,read,requested,selected,page,canonical,twin});
@@ -78,7 +78,7 @@
  if(window.N5Display)return;
  const C=window.N5Cars,q=new URLSearchParams(location.search),name='never5and-performance.v1';
  const isHall=key==='shelf',dual=window!==parent&&q.get('hall')==='2';
- const valid=x=>['auto','8155','full'].includes(x);
+ const valid=x=>['auto','8155','balanced','fine','full'].includes(x);
  let pref='auto',parentLink=null,vehicle=C.selected||C.other;
  try{if(dual&&parent.location.origin===location.origin)parentLink=parent.Never5andLounge}catch{}
  // Return to the public address before save slots and the paired frame validate its path.
@@ -91,10 +91,33 @@
   if(C.read(true)?.id===vehicle.id||parentLink)u.searchParams.delete('vehicle');
   try{history.replaceState(history.state,'',u.href)}catch{}
  }
- const setting=()=>name+(vehicle.chip||vehicle.best?'.'+vehicle.id:'');
- try{const v=localStorage.getItem(setting());if(valid(v)&&!vehicle.best)pref=v}catch{}
- if(valid(q.get('perf')))pref=q.get('perf');
- if(vehicle.best&&(!parentLink||pref!=='8155'))pref='full';
+ // A car is a default, never a permanent ceiling. Keep a title's manual
+ // setting separate from other games, other vehicles and game save slots.
+ const scope=k=>k==='duet'||k==='steady'?'music':k==='lite'?'dash':/^g(?:10|[1-9])$/.test(k)?'arc':k;
+ const cache=new Map();
+ const setting=k=>name+(vehicle.chip||vehicle.best?'.'+vehicle.id:'')+(k&&k!=='shelf'?'.game.'+scope(k):'');
+ function readPref(k){
+   const id=setting(k);
+   if(cache.has(id))return cache.get(id);
+   try{const v=localStorage.getItem(id);if(valid(v))return v}catch{}
+ }
+ function savePref(k,value){
+   const id=setting(k);
+   cache.set(id,value);
+   try{localStorage.setItem(id,value);device.unsaved=false}catch{device.unsaved=true}
+ }
+ const defaultPref=()=>readPref('shelf')||(vehicle.best?'full':'auto');
+ pref=readPref(key)||defaultPref();
+ // A standalone game may run on a different origin from the hall.
+ // Its saved choice wins over a suggested default from a different tab.
+ if(valid(q.get('perf'))&&(parentLink||isHall||!readPref(key)))pref=q.get('perf');
+ // An incoming URL selects this session. A later manual choice must
+ // survive a reload, even when this visit started on a deep link.
+ function removeHint(){
+   if(!q.has('perf'))return;
+   try{const u=new URL(location.href);u.searchParams.delete('perf');
+       history.replaceState(history.state,'',u.href)}catch{}
+ }
  let fixed=!!parentLink,reason='',identified=false,detected=0;
  const info=[navigator.userAgent,navigator.platform,navigator.userAgentData?.platform].filter(Boolean).join(' ');
  const android=/Android|Li[ _-]?Auto|Li[ _-]?Xiang|\bIVI\b|Automotive|理想|Qualcomm|Adreno|QCOM/i.test(info);
@@ -125,23 +148,26 @@
  gpu=renderer();detect(info+' '+gpu);
  let slow=false,scale=1;
  const economical=()=>pref==='8155'||pref==='auto'&&(identified||slow);
- const tier=()=>economical()?8155:vehicle.best?0:pref==='full'?8797:detected;
+ const full=()=>pref==='full'||pref==='fine'||pref==='auto'&&(vehicle.best||detected===8797);
+ const tier=()=>economical()?8155:pref==='balanced'?8295:vehicle.best?0:full()?8797:detected;
+ const rank=()=>economical()?0:tier()===8295?1:full()?2:1;
+ const labels=['流畅','均衡','高画质'];
  const layout=()=>vehicle.best?'single':detected===8797?'wide':detected?'twin':'auto';
  function refresh(){
   const low=economical();
   const data=document.documentElement.dataset;
+  data.picture=pref;data.grade=String(rank());
   data.vehicle=vehicle.id;data.screen=layout();data.chip=String(detected||'auto');
-  data.quality=low?'smooth':vehicle.best?'best':tier()===8295?'balanced':tier()===8797?'high':'auto';
+  data.quality=low?'smooth':tier()===8295?'balanced':vehicle.best?'best':tier()===8797?'high':'auto';
   document.documentElement.dataset.rendering=low?'eco':'standard';
   if(low)document.documentElement.dataset.profile=pref==='8155'?'8155':reason||'adaptive';
   else delete document.documentElement.dataset.profile;
-  window.dispatchEvent(new CustomEvent('n5profile',{detail:{low,vehicle:vehicle.id,chip:detected}}));
+  window.dispatchEvent(new CustomEvent('n5profile',{detail:{low,vehicle:vehicle.id,chip:detected,pref,rank:rank()}}));
  }
  function update(){
-  const old=economical();
   if(!fixed)detect(info+' '+gpu+' '+(model||''));
   refresh();
-  if(old!==economical()&&!isHall)window.dispatchEvent(new Event('resize'));
+  if(!isHall)window.dispatchEvent(new Event('resize'));
  }
  let model='';
  if(!fixed&&!vehicle.chip&&pref==='auto'&&navigator.userAgentData?.getHighEntropyValues){
@@ -174,7 +200,7 @@
  }
  function sample(now){
   const dt=now-last;last=now;
-  if(document.hidden||dt>250||dt<5||pref==='full')return;
+  if(document.hidden||dt>250||dt<5||full()||pref==='balanced')return;
   count++;sum+=dt;if(dt>42)misses++;
   if(sum<2200||count<16)return;
   const struggling=sum/count>42&&misses/count>.35;
@@ -195,45 +221,137 @@
  const device=window.N5Display={
    key,pair,sample,adapt,get embedded(){return !!parentLink},
    get vehicle(){return vehicle},get chip(){return detected},get screen(){return layout()},
-   get best(){return vehicle.best&&!economical()},
+   get best(){return vehicle.best&&full()&&!economical()},
    get balanced(){return tier()===8295},get wide(){return layout()==='wide'},
-   get antialias(){return !economical()&&tier()!==8295},
+   get antialias(){return full()||!economical()&&tier()!==8295},
    get tier(){return tier()},
    pad:yes=>parentLink?.pad?.(window,yes),
    fullscreen:()=>parentLink?.fullscreen?.(window),
    get low(){return economical()},get scale(){return scale},get pref(){return pref},
    get reason(){return pref==='8155'?'手动':pref==='full'?'':reason},
    get fps(){return economical()?30:60},
+   document,
+   get rank(){return rank()},get high(){return rank()===2},get title(){return labels[rank()]},
+   valid,profileFor(k){return readPref(k)||pref},
+   rememberFor(k,value){if(valid(value))savePref(k,value)},
+   // Change only the physical render buffer. Hit targets, physics and the
+   // paired panorama stay in the same CSS coordinate system at all levels.
    pixels(canvas=false){
-    if(economical())return canvas?1152000:835000;
-    if(vehicle.best)return 16777216;
-    if(tier()===8295)return canvas?2350000:1660000;
-    if(tier()===8797&&detected)return canvas?5184000:3850000;
+    if(economical())return canvas?1060000:810000;
+    if(this.best)return 16777216;
+    if(tier()===8295)return canvas?2450000:1760000;
+    if(full())return canvas?9216000:8294400;
     return Infinity;
    },
    density(ratio=window.devicePixelRatio||1,canvas=false){
-    const limit=this.pixels(canvas);
+    const limit=this.pixels(canvas),w=Math.max(1,innerWidth),h=Math.max(1,innerHeight);
     if(!Number.isFinite(limit))return ratio;
-    if(this.best)return Math.min(ratio,8192/Math.max(innerWidth,innerHeight,1),Math.sqrt(limit/Math.max(1,innerWidth*innerHeight)));
-    const cap=economical()?1:tier()===8295?1.5:2;
-    return Math.min(ratio,cap,Math.sqrt(limit/Math.max(1,innerWidth*innerHeight)))*scale;
+    // A number of head units report DPR 1. Supersample small canvases in
+    // high mode to improve fine lines there too. Leave PC/phone at native DPR.
+    const projection=parentLink?Number(frameElement?.dataset.projection)||1:1;
+    const native=ratio*projection;
+    const target=this.best?native:economical()?Math.min(.84,ratio*.84):
+      full()?Math.max(1.5,Math.min(native,3)):Math.min(native,1.35);
+    return Math.min(target,8192/Math.max(w,h),Math.sqrt(limit/(w*h)))*scale;
    },
    choose(id,temporary=false){
     if(!isHall||fixed||!C.get(id))return false;
     vehicle=C.remember(id,temporary);
-    reset();detected=0;reason='';identified=false;pref=vehicle.best?'full':'auto';
-    if(!temporary)try{localStorage.removeItem(setting())}catch{}
+    reset();detected=0;reason='';identified=false;pref=defaultPref();
     if(!vehicle.chip&&!gpu)gpu=renderer();
     update();return true;
    },
    set(value){
-    if(fixed||!valid(value))return;
-    pref=vehicle.best&&value==='auto'?'full':value;reset();
-    if(pref==='auto'&&!gpu)gpu=renderer();
-    try{localStorage.setItem(setting(),pref)}catch{}
-    update();
-   }
+    if(!valid(value))return false;
+    if(parentLink?.picture)return parentLink.picture(window,value);
+    return commit(value,true);
+   },
+   receive(value,remember=true){return commit(value,remember)},
+   openQuality(){
+    if(parentLink?.qualityMenu)return parentLink.qualityMenu(window);
+    return picker(device,value=>device.set(value));
+   },
+   picker
+
  };
+ function commit(value,remember){
+   if(!valid(value))return false;
+   if(remember){savePref(key,value);removeHint()}
+   if(pref===value&&scale===1&&!slow)return true;
+   pref=value;reset();
+   if(pref==='auto'&&!gpu)gpu=renderer();
+   update();
+   return true;
+ }
+ // This dialog belongs to the physical screen that opened settings. A linked
+ // title sends the choice to the session owner, never a click to a second UI.
+ let qualityBox;
+ function picker(view,change){
+   if(!document.body||!view)return false;
+   if(qualityBox?.isConnected)return true;
+   const host=document.createElement('n5-picture');
+   const root=host.attachShadow({mode:'open'});
+   const paired=!!view.embedded;
+   const movie=['music','duet','steady'].includes(view.key);
+   root.innerHTML='<style>'+
+    ':host{all:initial;position:fixed;inset:0;pointer-events:none;z-index:2147483646;color-scheme:dark;font:500 16px/1.45 system-ui,"Microsoft YaHei",sans-serif}*{box-sizing:border-box}'+
+    'dialog{pointer-events:auto;position:fixed;inset:0;margin:auto;background:#142433;color:#f4f9fc;border:1px solid #b8d6f336;border-radius:24px;padding:22px 24px;max-height:calc(100% - 18px);width:min(516px,calc(100% - 24px));max-width:none;overflow:auto;overscroll-behavior:contain;box-shadow:0 14px 80px #020b1680;touch-action:pan-y}'+
+    'dialog::backdrop{background:#031123a1}header,.foot{display:flex;align-items:center;justify-content:space-between;gap:10px}h2{font-size:22px;line-height:1.28;font-weight:730;margin:0;color:#fff}'+
+    'button{appearance:none;font:inherit;background:transparent;border:none;min-width:44px;min-height:44px;cursor:pointer;touch-action:manipulation;color:inherit;border-radius:12px;padding:0}button:focus-visible{outline:3px solid #86cadf;outline-offset:2px}button:hover{background:#ffffff13}'+
+    'small,p{color:#aec5d1;font-size:14px;line-height:1.55}p{margin:13px 0 6px}header button{font-size:26px;line-height:1;color:#e0edf6;background:#ffffff0c}'+
+    '.tabs{margin-top:16px;background:#081622;display:flex;gap:5px;border-radius:16px;padding:5px}.tabs button{flex:1;font-weight:700;font-size:17px;min-height:58px}.tabs [aria-pressed=true]{background:#86efd0;color:#042c2d;box-shadow:0 2px 8px #032b255e}'+
+    '.foot{border-top:1px solid #ffffff1c;padding-top:9px;margin-top:15px}.foot button{font-weight:690;font-size:15px;color:#86efd0;flex-shrink:0;padding-inline:6px}'+
+    '@media(min-aspect-ratio:23/10) and (min-width:1000px){dialog{margin-inline:calc(25vw - min(258px,22vw)) auto;width:min(516px,44vw)}dialog.side{margin-inline:auto calc(25vw - min(258px,22vw))}}'+
+    '@media(max-height:450px),(max-width:500px){dialog{padding:12px 15px;border-radius:18px}.tabs{margin-top:10px}.tabs button{min-height:46px;font-size:16px}.foot{padding-top:4px;margin-top:8px}small,p{font-size:13px}p{margin:8px 0 2px}h2{font-size:19px}}'+
+    '</style><dialog aria-labelledby="heading"><header><div><h2 id="heading">画质设置</h2><small id="car"></small></div><button id="close" aria-label="关闭画质设置">×</button></header>'+
+    '<div class="tabs" role="group" aria-label="画质"><button data-pic="8155">流畅</button><button data-pic="balanced">均衡</button><button data-pic="full">高画质</button></div>'+
+    '<p id="desc" role="status"></p><div class="foot"><small id="status"></small><button id="auto">恢复默认</button></div></dialog>';
+   const el=s=>root.querySelector(s),dialog=el('dialog');
+   const surface=view.document||document;
+   let t=0;
+   function refreshBox(){
+     const rank=view.rank;
+     const car=view.vehicle;
+     el('#car').textContent=car.title+(paired?' · 双屏同步':'')+' · '+(view.pref==='auto'?'跟随设备':'仅此游戏');
+     root.querySelectorAll('[data-pic]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===rank)));
+     el('#desc').textContent=movie?['降低动态背景的绘制负载，保持原有播放速度。','平衡背景细节与渲染负载，保持原有播放速度。','增强背景细节，优先使用可用的高清片源。'][rank]:
+       ['降低渲染分辨率和特效，目标 30 帧。','兼顾画面细节和流畅度，目标 60 帧。','呈现完整细节，目标 60 帧。若有卡顿，可切回流畅。'][rank];
+     const c=view.surface?.()||[...surface.querySelectorAll('canvas')].filter(c=>c.clientWidth&&c.clientHeight).sort((a,b)=>b.width*b.height-a.width*a.height)[0];
+     el('#status').textContent=movie?'切换画质不改变播放进度':(c?.width&&c?.height?'渲染 '+c.width+' × '+c.height:'实时生效')+(view.unsaved?' · 仅本次有效':'');
+   }
+   function cleanup(){clearTimeout(t);host.remove();if(qualityBox===host)qualityBox=null}
+   function pick(value){change(value);refreshBox();clearTimeout(t);t=setTimeout(refreshBox,200)}
+   el('#auto').onclick=()=>pick('auto');
+   el('#close').onclick=()=>dialog.close();
+   dialog.addEventListener('close',cleanup);
+   // Canvas buttons open on pointer down/up. Ignore only the trailing
+   // click of that gesture, even if it lands on a choice or the backdrop.
+   let fresh=false;
+   const arm=()=>{fresh=true};
+   const inputs=window.PointerEvent?['pointerdown','keydown']:['touchstart','mousedown','keydown'];
+   for(const name of inputs)root.addEventListener(name,arm,true);
+   dialog.addEventListener('click',e=>{
+     if(!fresh&&e.detail>0){e.preventDefault();e.stopImmediatePropagation()}
+   },true);
+   dialog.onclick=e=>{
+     const b=e.target.closest('[data-pic]');
+     if(b)pick(b.dataset.pic);
+     if(e.target===dialog){
+       const box=dialog.getBoundingClientRect();
+       if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)dialog.close();
+     }
+   };
+   for(const ev of ['keydown','keyup','pointerdown','pointermove','pointerup','click','touchstart','touchend','wheel'])root.addEventListener(ev,e=>e.stopPropagation());
+   host.dismiss=()=>{if(dialog.open)dialog.close();cleanup()};
+   qualityBox=host;
+   document.body.appendChild(host);
+   if(!paired&&view.pictureSide?.())dialog.classList.add('side');
+   refreshBox();
+   dialog.showModal();
+   el('[aria-pressed=true]').focus({preventScroll:true});
+   return true;
+ }
+
  refresh();
  if(isHall)return;
  if(!parentLink&&(q.get('pair')==='1'||q.get('dual')==='1'||location.hash==='#dual'||
@@ -254,7 +372,7 @@
      try{fn(now)}catch(err){setTimeout(()=>{throw err},0)}
    }
  }
- if(parentLink||android||detected||economical()||navigator.maxTouchPoints>0){
+ {
   window.requestAnimationFrame=fn=>{const i=++slot;pending.set(i,fn);if(!scheduled){scheduled=true;frame(next)}return i};
   window.cancelAnimationFrame=i=>pending.delete(i);
  }
@@ -3845,13 +3963,12 @@ const depot={ready:false,data:null,raw:{},sizes:{},promise:null};
 function openDepot(){
  if(depot.promise)return depot.promise;
  depot.promise=(async()=>{
-  if(typeof DecompressionStream==='undefined')throw Error('请用较新的 Chrome、Edge、Firefox 或 Safari 打开游戏。');
   const artReady=Promise.all([consoleArt,...detailArt].map(im=>im.decode().catch(()=>false)));
   const data=depot.data=assetManifest;
   const blocks=await onlineMeshes();
   const batches=await Promise.all(Object.keys(blocks).map(async k=>{
     const raw=blocks[k];
-    let view=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    let view=(await n5Unpack(raw)).buffer;
     if(data[k].codec==='lanes1')view=fleetBuffer(data[k],view);
     depot.raw[k]=view;depot.sizes[k]=view.byteLength;
     return data[k].shapes.map(o=>({...o,key:k,mem:view,idxType:o.n<65535?Uint16Array:Uint32Array}))
@@ -7412,7 +7529,7 @@ function createProfiles(){
    const data=read(n)||normalize(null);
    name=data.name;
    Object.assign(opts,data.opts);Object.assign(best,data.best);Object.assign(clears,data.clears);
-   if(window.N5Display.best){opts.quality=1;opts.lvQuality=2}
+   opts.quality=N5Display.rank!==0;opts.lvQuality=N5Display.rank;
    opts.driver=allowedDriver(opts.driver);selected=guideCar=opts.driver
  }
  function merge(old){
@@ -7779,12 +7896,12 @@ const panoramic=(()=>{
    const screen=res(Math.round(width*getDpr()),Math.round(height*getDpr()));
    const frame=res(world.width,world.height);
    const extra=clears.flood&&!g;
-   const note=opts.lvQuality===0?'降低 3D 渲染负载，文字保持清晰':opts.lvQuality===1?'按运行帧率调节 3D 清晰度，视野保持不变':'固定最高可用分辨率，卡顿时请选自适应';
+   const note=opts.lvQuality===0?'降低 3D 渲染负载，文字保持清晰':opts.lvQuality===1?'按运行帧率调节 3D 清晰度，视野保持不变':'采用高分辨率渲染，卡顿时可选流畅';
    return '<header class="lvSettingsHead"><h2>系统设置</h2>'+
      (supported()?'<button class="alt" data-cmd="full">'+icon('full')+(nativeFull()?'退出全屏':'全屏')+'</button>':'')+
      '<button class="sq" data-cmd="back" aria-label="关闭">'+icon('close')+'</button></header>'+
      '<div class="lvColumns"><section class="lvVideo"><div class="lvReadout"><span>屏幕 <b>'+screen+'</b></span><span>3D 渲染 <b>'+frame+'</b></span></div>'+
-     buttons('lvQuality','渲染精度',['流畅','自适应','原生'])+
+     buttons('lvQuality','画质',['流畅','均衡','高画质'])+
      buttons('lvView','战斗视野',['标准','开阔','超广'])+
      buttons('lvUI','界面大小',['紧凑','标准','放大'])+
      '<p>'+note+'</p>'+option()+
@@ -7799,6 +7916,7 @@ const panoramic=(()=>{
    if(k==='lvReset')opts.lvQuality=opts.lvView=opts.lvUI=1;
    else if(['lvQuality','lvView','lvUI'].includes(k)&&[0,1,2].includes(n))opts[k]=n;
    else return;
+   if(k==='lvQuality'||k==='lvReset')N5Display.set(k==='lvReset'?'auto':['8155','balanced','full'][n]);
    resize();save();settings()
  }
  function pauseRow(){return ''}
@@ -9081,8 +9199,7 @@ const encore=(()=>{
  function bytes(key){const s=atob(key),v=new Uint8Array(s.length);for(let i=0;i<v.length;i++)v[i]=s.charCodeAt(i);return v}
  async function model(){
    if(stage)return stage;
-   const stream=new Blob([bytes(finaleData.pack)]).stream().pipeThrough(new DecompressionStream('gzip'));
-   const raw=await new Response(stream).arrayBuffer(),data=new DataView(raw),out={};
+   const raw=(await n5Unpack(bytes(finaleData.pack))).buffer,data=new DataView(raw),out={};
    for(let [key,[o,n,indices]] of Object.entries(finaleData.rig)){
      let v=new Float32Array(n*10);
      for(let i=0;i<n;i++){
@@ -9284,12 +9401,120 @@ let width=0,height=0,dpr=1,engine=null,page='home',best={time:0,kills:0,wins:0},
 let canPersist=true;
 const profiles=createProfiles();
 function save(){profiles.save()}
+// Small offline RFC 1951 reader for car WebViews built before DecompressionStream.
+// Limited to one of the game's known, size-bounded gzip members.
+function n5UnpackScene(bytes){
+  const fail=()=>{throw Error('场景压缩包损坏，请重新加载。');};
+  if(bytes.byteLength<18||bytes[0]!==31||bytes[1]!==139||bytes[2]!==8||(bytes[3]&224))fail();
+  let view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+  let end=bytes.byteLength-8,n=view.getUint32(end+4,true),start=10;
+  if(!n||n>96*1024*1024)fail();
+  let flags=bytes[3];
+  if(flags&4)start+=2+view.getUint16(start,true);
+  for(let f of [8,16])if(flags&f){while(start<end&&bytes[start++]){}}
+  if(flags&2)start+=2;
+  if(start>=end)fail();
+  let at=start*8,until=end*8;
+  const out=new Uint8Array(n);let count=0;
+  function look(width){
+     let i=at>>>3;
+     return ((bytes[i]|(bytes[i+1]<<8)|(bytes[i+2]<<16))>>>(at&7))&((1<<width)-1);
+  }
+  function take(width){const q=look(width);at+=width;if(at>until)fail();return q;}
+  function tree(lengths){
+    let hist=new Uint16Array(16),next=new Uint16Array(16),width=0;
+    for(const v of lengths)if(v){if(v>15)fail();hist[v]++;width=Math.max(width,v);}
+    const table=new Uint32Array(1<<width);
+    let control=0;
+    for(let i=1;i<=width;i++){
+       control=(control+hist[i-1])<<1;
+       if(control+hist[i]>1<<i)fail();
+       next[i]=control;
+    }
+    for(let i=0;i<lengths.length;i++){
+       const l=lengths[i];if(!l)continue;
+       let code=next[l]++,index=0;
+       for(let bit=0;bit<l;bit++){index=index*2+(code&1);code>>>=1;}
+       for(let j=index;j<table.length;j+=1<<l)table[j]=l<<16|i;
+    }
+    return {table,width};
+  }
+  function symbol(t){
+     const v=t.table[look(t.width)];
+     if(!v)fail();
+     at+=v>>>16;
+     if(at>until)fail();
+     return v&65535;
+  }
+  const runs=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258];
+  const lengths=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577];
+  let final=0,fixedD,fixedR;
+  while(!final){
+    final=take(1);
+    let kind=take(2),lit,dist;
+    if(!kind){
+       at=(at+7)&~7;
+       let m=take(16);
+       if((m^take(16))!==65535||at+m*8>until||count+m>n)fail();
+       out.set(bytes.subarray(at>>3,(at>>3)+m),count);
+       at+=m*8;count+=m;continue;
+    }
+    if(kind===3)fail();
+    if(kind===1){
+       lit=fixedR||(fixedR=tree(Array.from({length:288},(_,i)=>i<144?8:i<256?9:i<280?7:8)));
+       dist=fixedD||(fixedD=tree(new Uint8Array(32).fill(5)));
+    }else{
+       let a=take(5)+257,b=take(5)+1,c=take(4)+4;
+       if(a>286)fail();
+       let lens=new Uint8Array(19),order=[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
+       for(let i=0;i<c;i++)lens[order[i]]=take(3);
+       let code=tree(lens),arr=[];
+       while(arr.length<a+b){
+          let s=symbol(code);
+          if(s<16)arr.push(s);
+          else{
+             if(s===16&&!arr.length)fail();
+             let v=s===16?arr[arr.length-1]:0,k=s===16?3+take(2):s===17?3+take(3):11+take(7);
+             if(arr.length+k>a+b)fail();
+             while(k--)arr.push(v);
+          }
+       }
+       if(!arr[256])fail();
+       lit=tree(arr.slice(0,a));dist=tree(arr.slice(a));
+    }
+    while(true){
+        let id=symbol(lit);
+        if(id<256){if(count>=n)fail();out[count++]=id;continue;}
+        if(id===256)break;
+        if(id>285)fail();
+        id-=257;
+        let k=runs[id]+take(id<8||id===28?0:(id>>2)-1);
+        let d=symbol(dist);if(d>=30)fail();
+        let offset=lengths[d]+take(d<4?0:(d>>1)-1);
+        if(offset>count||count+k>n)fail();
+        while(k--){out[count]=out[count-offset];count++;}
+    }
+  }
+  if(count!==n||Math.ceil(at/8)!==end)fail();
+  const crcTable=new Uint32Array(256);
+  for(let j=0;j<256;j++){let v=j;for(let k=0;k<8;k++)v=(v&1)?(v>>>1)^0xedb88320:(v>>>1);crcTable[j]=v;}
+  let crc=0xffffffff;
+  for(let i=0;i<n;i++)crc=crcTable[(crc^out[i])&255]^(crc>>>8);
+  if((~crc>>>0)!==view.getUint32(end,true))fail();
+  return out;
+}
+async function n5Unpack(source){
+ const bytes=source instanceof Uint8Array?source:new Uint8Array(source instanceof Blob?await source.arrayBuffer():source);
+ if(typeof DecompressionStream!=='function')return n5UnpackScene(bytes);
+ const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+ return new Uint8Array(await new Response(stream).arrayBuffer());
+}
 function resize(){
  releaseDrive();panoramic.measure();syncControls();panoramic.configure();
  if(panoramic.enabled)panoramic.allocate();
  else{
  dpr=window.N5Display.best?window.N5Display.density():min(window.N5Display.density(undefined,false),touch?1.75:2);
- let res=window.N5Display.best?dpr:opts.quality?min(dpr,1920/width,1300/height):min(1,1152/width,950/height);
+ let res=N5Display.high?dpr:opts.quality?min(dpr,1920/width,1300/height):min(dpr,1152/width,950/height);
  world.width=Math.round(width*res);world.height=Math.round(height*res);
  }
  for(let c of [hud,$('embers')]){
@@ -9345,9 +9570,14 @@ screenChange=function(){
  if(won&&g.flood&&g.t>=DUR&&!g.encoreSeen){g.encoreSeen=true;encore.enter()}
 };
 function partyButton(){return '<button type="button" class="partyReplay" data-cmd="replayParty">'+icon('trophy')+' 重播彩蛋 · 狂潮之夜</button>'}
+N5Display.surface=()=>world;
+window.addEventListener('n5profile',()=>{
+ opts.quality=N5Display.rank!==0;opts.lvQuality=N5Display.rank;
+ if(page==='settings'){resize();settings()}
+});
 function settings(){
  page='settings';if(panoramic.wide){panel(panoramic.preferences(),'lvPrefs');return}
- panel(head('系统设置','OPTIONS')+panoramic.option()+'<button class="option prefs" data-cmd="padGuide"><span>手柄操作与图示</span><b>'+pads.modeName()+'　›</b></button>'+'<div class="roadMix">'+[['sound','总开关'],['music','背景音乐']].map(([k,n])=>'<button class="option" data-cmd="opt" data-val="'+k+'"><span>'+n+'</span><b>‹ '+(opts[k]?'开启':'关闭')+' ›</b></button>').join('')+'</div>'+mixControls()+'<div class="roadOptions">'+[['blood','怪物血迹与断肢'],['nums','伤害数字'],['shake','镜头震动'],['quality','画面精度']].map(([key,n])=>'<button class="option" data-cmd="opt" data-val="'+key+'"><span>'+n+'</span><b>‹　'+(key==='quality'?(opts.quality?'高清':'流畅'):(opts[key]?'开启':'关闭'))+'　›</b></button>').join('')+'</div>'+(clears.flood&&!g?partyButton():'')+songControls()+'<p class="fine">所有怪物从视野外入场。狂潮每 '+floodInterval+' 秒增援，规模随时间上升，生命值翻倍。普通通关解锁 L9，狂潮通关解锁 MEGA。</p><p class="fine">L9 全景与分屏均为左侧操控。请仅在安全驻车时游玩。</p><button id="cancel" data-cmd="back" class="major">完成</button>','small')
+ panel(head('系统设置','OPTIONS')+panoramic.option()+'<button class="option prefs" data-cmd="padGuide"><span>手柄操作与图示</span><b>'+pads.modeName()+'　›</b></button>'+'<div class="roadMix">'+[['sound','总开关'],['music','背景音乐']].map(([k,n])=>'<button class="option" data-cmd="opt" data-val="'+k+'"><span>'+n+'</span><b>‹ '+(opts[k]?'开启':'关闭')+' ›</b></button>').join('')+'</div>'+mixControls()+'<div class="roadOptions">'+[['quality','画质'],['blood','怪物血迹与断肢'],['nums','伤害数字'],['shake','镜头震动']].map(([key,n])=>'<button class="option" data-cmd="opt" data-val="'+key+'"><span>'+n+'</span><b>‹　'+(key==='quality'?N5Display.title:(opts[key]?'开启':'关闭'))+'　›</b></button>').join('')+'</div>'+(clears.flood&&!g?partyButton():'')+songControls()+'<p class="fine">所有怪物从视野外入场。狂潮每 '+floodInterval+' 秒增援，规模随时间上升，生命值翻倍。普通通关解锁 L9，狂潮通关解锁 MEGA。</p><p class="fine">L9 全景与分屏均为左侧操控。请仅在安全驻车时游玩。</p><button id="cancel" data-cmd="back" class="major">完成</button>','small')
 }
 function codex(){
  page='codex';
@@ -9365,13 +9595,13 @@ function modelInput(){
  prepare(()=>{})
 }
 let pending=null;
- function prepare(fn){
+ function prepare(fn,preload=false){
  if(engine){fn();return}
  if(pending){pending.then(ok=>{if(ok)fn()});return}
  $('loading').hidden=false;$('loading').textContent='正在装载车库与异种模型 …';
  pending=new Promise(r=>setTimeout(r,32)).then(openDepot).then(async()=>{
  const renderer=initGL(world);
-  if(window.N5Display.waitScene){
+  if(!preload&&window.N5Display.waitScene){
    $('loading').textContent='本屏已就绪，等待另一屏…';
    if(!await window.N5Display.waitScene(1))return false;
   }
@@ -9412,7 +9642,7 @@ function cmd(c,val){
  case 'trySong':mixBus.audition();settings();break;
  case 'nextSong':mixBus.next();save();settings();break;
  case 'sound':case 'opt':{
- let k=c==='sound'?'sound':val;opts[k]=!opts[k];if(k==='quality')resize();if(k==='music'&&opts.music){opts.sound=true;if(!opts.musicLevel)opts.musicLevel=35}
+ let k=c==='sound'?'sound':val;if(k==='quality'){N5Display.openQuality();break}opts[k]=!opts[k];if(k==='music'&&opts.music){opts.sound=true;if(!opts.musicLevel)opts.musicLevel=35}
  if(k==='sound'||k==='music')mixBus.changed();
  if(!opts.blood&&g){g.gibs=[];g.stains=[];g.fx=g.fx.filter(b=>b.kind!=='blood')}
  sync();save();if(c==='opt')settings();break}
@@ -9524,7 +9754,7 @@ document.addEventListener('pointerup',e=>{
  p.btn.click()
 },true);
 document.addEventListener('click',e=>{
- if(e.isTrusted&&e.detail>0&&performance.now()-tapAt<550&&(e.pointerType!=='mouse'||e.sourceCapabilities?.firesTouchEvents)){
+ if(e.target?.localName!=='n5-picture'&&e.isTrusted&&e.detail>0&&performance.now()-tapAt<550&&(e.pointerType!=='mouse'||e.sourceCapabilities?.firesTouchEvents)){
  e.preventDefault();e.stopImmediatePropagation()
  }
 },true);
@@ -9718,7 +9948,7 @@ function loop(now){
 }
 function round2(a){return max(1,Math.round(a))}
 $('book').innerHTML=icon('book')+'战术图鉴';$('settings').innerHTML=icon('gear')+'系统设置';$('go').insertAdjacentHTML('beforeend',icon('next'));$('full').innerHTML=icon('full');$('pause').innerHTML=icon('pause');
-CarArcade.use({noDock:true,home:()=>page==='home',limit:1});
-bindGarage();selected=allowedDriver(opts.driver);guideCar=selected;resize();titlePaint();home();pads.init();profiles.welcome();requestAnimationFrame(loop);
+CarArcade.use({noDock:true,home:()=>page==='home'&&!!engine,limit:1});
+bindGarage();selected=allowedDriver(opts.driver);guideCar=selected;resize();titlePaint();home();pads.init();profiles.welcome();prepare(()=>{},true);requestAnimationFrame(loop);
 
 </script></body></html>
